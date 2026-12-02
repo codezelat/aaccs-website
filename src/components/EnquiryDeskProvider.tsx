@@ -237,17 +237,17 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
             if (e.target === e.currentTarget) closeModal();
           }}
         >
-          <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[20px] border border-[#DCE5F0] bg-white shadow-2xl sm:rounded-[20px]">
+          <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[20px] border border-[#DCE5F0] bg-white shadow-2xl sm:rounded-[20px]">
             {/* Top header bar */}
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#DCE5F0] bg-white px-6 py-5 sm:px-8">
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#DCE5F0] bg-white px-6 py-4 sm:px-7">
               <div>
-                <div className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.06em] text-[#1760BD] uppercase">
+                <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.06em] text-[#1760BD] uppercase">
                   <span className="slash-mark" aria-hidden="true" />
                   <span>ASIA ACC Summit 2027 · Official Enquiry Desk</span>
                 </div>
                 <h2
                   id="enquiry-desk-title"
-                  className="mt-1 font-display text-[22px] leading-[1.2] font-bold text-[#0B1427] sm:text-[26px]"
+                  className="mt-1 font-display text-[21px] leading-[1.2] font-bold text-[#0B1427] sm:text-[24px]"
                 >
                   Connect with the organising team
                 </h2>
@@ -257,19 +257,19 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
                 type="button"
                 onClick={closeModal}
                 aria-label="Close enquiry desk"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#DCE5F0] text-[#182438] transition-colors hover:bg-[#F2F6FC]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DCE5F0] text-[#182438] transition-colors hover:bg-[#F2F6FC]"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="space-y-5 px-6 py-6 sm:px-8">
+            <div className="flex-1 space-y-4 overflow-y-auto px-6 py-4 sm:px-7">
               {/* Category pills */}
               <div>
-                <label className="block text-[13px] font-semibold text-[#0B1427]">
+                <label className="block text-[12.5px] font-semibold text-[#0B1427]">
                   Select your enquiry path
                 </label>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {(Object.keys(CATEGORY_META) as EnquiryCategory[]).map((key) => {
                     const active = category === key;
                     return (
@@ -277,7 +277,7 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
                         key={key}
                         type="button"
                         onClick={() => setCategory(key)}
-                        className={`rounded-[8px] border px-3 py-2 text-left text-[13px] font-medium transition-colors ${
+                        className={`rounded-[7px] border px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors ${
                           active
                             ? "border-[#1760BD] bg-[#1760BD] text-white"
                             : "border-[#DCE5F0] bg-[#F2F6FC]/70 text-[#182438] hover:border-[#1760BD]/50 hover:bg-[#F2F6FC]"
@@ -288,17 +288,17 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
                     );
                   })}
                 </div>
-                <p className="mt-2.5 text-[13px] text-[#50627A]">{meta.promptHint}</p>
+                <p className="mt-2 text-[12.5px] text-[#50627A]">{meta.promptHint}</p>
               </div>
 
               {/* Optional structured fields to pre-format email cleanly */}
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <label
                     htmlFor="enq-name"
-                    className="block text-[13px] font-medium text-[#182438]"
+                    className="block text-[12.5px] font-medium text-[#182438]"
                   >
-                    Your name <span className="text-[#50627A]">(optional)</span>
+                    Your name <span className="text-[#50627A]">(opt.)</span>
                   </label>
                   <input
                     id="enq-name"
@@ -306,60 +306,62 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Kasun Perera"
-                    className="mt-1.5 w-full rounded-[8px] border border-[#DCE5F0] bg-white px-3.5 py-2.5 text-[14px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
+                    className="mt-1 w-full rounded-[7px] border border-[#DCE5F0] bg-white px-3 py-2 text-[13.5px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="enq-role"
-                    className="block text-[13px] font-medium text-[#182438]"
+                    className="block text-[12.5px] font-medium text-[#182438]"
                   >
-                    Role / Designation <span className="text-[#50627A]">(optional)</span>
+                    Role <span className="text-[#50627A]">(opt.)</span>
                   </label>
                   <input
                     id="enq-role"
                     type="text"
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    placeholder="e.g. Head of Brand / Engineering Lead"
-                    className="mt-1.5 w-full rounded-[8px] border border-[#DCE5F0] bg-white px-3.5 py-2.5 text-[14px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
+                    placeholder="e.g. Brand / Eng Lead"
+                    className="mt-1 w-full rounded-[7px] border border-[#DCE5F0] bg-white px-3 py-2 text-[13.5px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="enq-org"
+                    className="block text-[12.5px] font-medium text-[#182438]"
+                  >
+                    Organisation <span className="text-[#50627A]">(opt.)</span>
+                  </label>
+                  <input
+                    id="enq-org"
+                    type="text"
+                    value={organisation}
+                    onChange={(e) => setOrganisation(e.target.value)}
+                    placeholder={meta.placeholderOrg}
+                    className="mt-1 w-full rounded-[7px] border border-[#DCE5F0] bg-white px-3 py-2 text-[13.5px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="enq-org" className="block text-[13px] font-medium text-[#182438]">
-                  Organisation / Institution <span className="text-[#50627A]">(optional)</span>
-                </label>
-                <input
-                  id="enq-org"
-                  type="text"
-                  value={organisation}
-                  onChange={(e) => setOrganisation(e.target.value)}
-                  placeholder={meta.placeholderOrg}
-                  className="mt-1.5 w-full rounded-[8px] border border-[#DCE5F0] bg-white px-3.5 py-2.5 text-[14px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
-                />
-              </div>
-
-              <div>
                 <label
                   htmlFor="enq-notes"
-                  className="block text-[13px] font-medium text-[#182438]"
+                  className="block text-[12.5px] font-medium text-[#182438]"
                 >
                   Brief message or objectives <span className="text-[#50627A]">(optional)</span>
                 </label>
                 <textarea
                   id="enq-notes"
-                  rows={3}
+                  rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={meta.placeholderNotes}
-                  className="mt-1.5 w-full rounded-[8px] border border-[#DCE5F0] bg-white px-3.5 py-2.5 text-[14px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
+                  className="mt-1 w-full rounded-[7px] border border-[#DCE5F0] bg-white px-3 py-2 text-[13.5px] text-[#0B1427] placeholder:text-[#50627A]/60 focus:border-[#1760BD]"
                 />
               </div>
 
               {/* Verified destination notice */}
-              <div className="rounded-[12px] border border-[#DCE5F0] bg-[#F2F6FC] p-4">
+              <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC] px-4 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-[12px] text-[#50627A]">
                     Verified recipient:{" "}
@@ -387,41 +389,40 @@ export function EnquiryDeskProvider({ children }: { children: React.ReactNode })
                     )}
                   </button>
                 </div>
-                <p className="mt-2 text-[12px] leading-[1.5] text-[#50627A]">
-                  No data is stored on this website. Selecting &ldquo;Open in email client&rdquo;
-                  composes this enquiry directly in your mail app, or you can copy the formatted
-                  brief for Gmail / Outlook Web.
+                <p className="mt-1 text-[11.5px] leading-[1.45] text-[#50627A]">
+                  No data is stored on this website. Compose directly in your default mail app or
+                  copy the formatted brief for Gmail / Outlook Web.
                 </p>
               </div>
+            </div>
 
-              {/* Action buttons */}
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-                <a
-                  href={mailtoHref}
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#1760BD] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#104A98]"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Open in email client</span>
-                  <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy("brief")}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] border border-[#DCE5F0] bg-white px-5 py-3 text-[14px] font-semibold text-[#0B1427] transition-colors hover:bg-[#F2F6FC]"
-                >
-                  {copiedType === "brief" ? (
-                    <>
-                      <Check className="h-4 w-4 text-[#13744A]" aria-hidden="true" />
-                      <span className="text-[#13744A]">Copied full enquiry</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" aria-hidden="true" />
-                      <span>Copy formatted enquiry</span>
-                    </>
-                  )}
-                </button>
-              </div>
+            {/* Sticky Action Footer — always visible on laptop viewports */}
+            <div className="flex shrink-0 flex-col gap-2.5 border-t border-[#DCE5F0] bg-white px-6 py-4 sm:flex-row sm:items-center sm:px-7">
+              <a
+                href={mailtoHref}
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#1760BD] px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#104A98]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Open in email client</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy("brief")}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] border border-[#DCE5F0] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#0B1427] transition-colors hover:bg-[#F2F6FC]"
+              >
+                {copiedType === "brief" ? (
+                  <>
+                    <Check className="h-4 w-4 text-[#13744A]" aria-hidden="true" />
+                    <span className="text-[#13744A]">Copied full enquiry</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                    <span>Copy formatted enquiry</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
