@@ -2,13 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { CalendarPlus } from "lucide-react";
-import {
-  AUDIENCE_GROUPS,
-  PROGRAMME_FORMATS,
-  SUMMIT_CONFIG,
-  buildMailto,
-} from "@/data/summit-data";
+import { AUDIENCE_GROUPS, PROGRAMME_FORMATS, buildMailto } from "@/data/summit-data";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { SectionObserver } from "@/components/SectionObserver";
 import { useEnquiryDesk } from "@/components/EnquiryDeskProvider";
@@ -19,7 +13,7 @@ export function AudienceSpeakersProgrammeSection() {
 
   return (
     <>
-      {/* 03 / WHO SHOULD ATTEND — Deep Ink Navy Band */}
+      {/* 03 / WHO SHOULD ATTEND */}
       <section
         aria-labelledby="audience-heading"
         className="dark-surface architectural-grid-dark bg-[#0B1427] py-[var(--section-space)] text-white"
@@ -29,14 +23,12 @@ export function AudienceSpeakersProgrammeSection() {
             <div className="lg:col-span-5">
               <ResponsivePicture
                 slug="cca-convocation-hall"
-                alt="Wide auditorium view of a Sri Lankan academic convocation hosted by SITC Campus and Codezela Career Accelerator."
+                alt="Packed auditorium audience attending an SITC Campus academic gathering in Colombo."
                 widths={[480, 768, 1200]}
                 sizes="(max-width: 1024px) 100vw, 500px"
                 width={1200}
                 height={600}
                 imgClassName="aspect-[4/3]"
-                caption="Codezela Career Accelerator & SITC Campus auditorium gathering in Colombo (community context, not a past ACC Summit)."
-                captionVariant="below-dark"
               />
             </div>
 
@@ -56,20 +48,17 @@ export function AudienceSpeakersProgrammeSection() {
 
               <p className="mt-4 max-w-[56ch] text-[17px] leading-[1.6] text-white/80 sm:text-[18px]">
                 Whether you are exploring your first technology career or building your next
-                chapter, this is an opportunity to learn directly from the industry.
+                chapter, this is your opportunity to learn directly from industry practitioners.
               </p>
 
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
                 {AUDIENCE_GROUPS.map((group) => (
-                  <div
-                    key={group.id}
-                    className="border-t border-white/16 pt-5"
-                  >
+                  <div key={group.id} className="border-t border-white/16 pt-5">
                     <h3 className="font-display text-[19px] font-bold text-white">
                       {group.title}
                     </h3>
                     <p className="mt-1 text-[14px] font-medium text-[#9CC8FF]">{group.headline}</p>
-                    <p className="mt-2 text-[14px] leading-[1.58] text-white/72">
+                    <p className="mt-2 text-[14px] leading-[1.58] text-white/74">
                       {group.description}
                     </p>
                   </div>
@@ -80,7 +69,7 @@ export function AudienceSpeakersProgrammeSection() {
         </div>
       </section>
 
-      {/* 04 / SPEAKERS — Clean White Editorial Section */}
+      {/* 04 / SPEAKERS */}
       <SectionObserver
         sectionId="speakers"
         ariaLabelledBy="speakers-heading"
@@ -106,19 +95,12 @@ export function AudienceSpeakersProgrammeSection() {
               </p>
 
               <p className="mt-4 text-[16px] leading-[1.65] text-[#50627A]">
-                We are curating a speaker line-up that connects real-world engineering, emerging
-                technologies and meaningful career guidance. Every session is reviewed for
-                educational clarity and practical value—confirmed speakers and session abstracts
-                will be published here once approved.
+                Our stage brings together senior engineers, cloud architects, security specialists
+                and academic leaders sharing real lessons from production systems—focused on genuine
+                insight rather than sales pitches. Speaker line-up releases soon.
               </p>
 
-              <div className="mt-6 rounded-[12px] border border-[#DCE5F0] bg-[#F2F6FC]/70 p-4 text-[13px] leading-[1.55] text-[#182438]">
-                <strong className="font-semibold text-[#0B1427]">Editorial standard: </strong>
-                We prioritise working engineers, cloud/security architects and technical educators
-                who can share authentic lessons from production rather than sales pitches.
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7">
                 <a
                   href={buildMailto("speaker")}
                   onClick={(e) => {
@@ -128,34 +110,27 @@ export function AudienceSpeakersProgrammeSection() {
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] bg-[#1760BD] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#104A98]"
                 >
-                  Speaker enquiries
+                  Apply to speak
                 </a>
-                <Link
-                  href="/programme/#call-for-speakers"
-                  className="text-[14px] font-semibold text-[#182438] underline decoration-[#DCE5F0] underline-offset-4 hover:text-[#1760BD] hover:decoration-[#1760BD]"
-                >
-                  Speaker submission criteria →
-                </Link>
               </div>
             </div>
 
             <div className="lg:col-span-7">
               <ResponsivePicture
                 slug="summit-panel"
-                alt="Illustrative stage discussion featuring four South Asian technology leaders on a minimalist auditorium panel."
+                alt="Four South Asian technology leaders speaking on a conference auditorium panel."
                 widths={[480, 768, 1200, 1600]}
                 sizes="(max-width: 1024px) 100vw, 680px"
                 width={1600}
                 height={893}
                 imgClassName="aspect-[16/10]"
-                caption="Illustrative scene of the planned summit panel format."
               />
             </div>
           </div>
         </div>
       </SectionObserver>
 
-      {/* 05 / PROGRAMME — Soft Surface Editorial Architecture */}
+      {/* 05 / PROGRAMME */}
       <SectionObserver
         sectionId="programme"
         ariaLabelledBy="programme-heading"
@@ -175,33 +150,21 @@ export function AudienceSpeakersProgrammeSection() {
                 A day of ideas, insight and discovery.
               </h2>
               <p className="mt-4 text-[17px] leading-[1.6] text-[#50627A] sm:text-[19px]">
-                The programme is being developed around practical, accessible industry knowledge—combining
-                main-stage learning with real-world career exploration.
+                Four complementary experiences connecting main-stage learning with real-world
+                industry engagement.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={SUMMIT_CONFIG.event.calendarIcsPath}
-                download="ASIA-ACC-Summit-2027.ics"
-                onClick={() =>
-                  trackSummitEvent("calendar_download_click", { section: "programme" })
-                }
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[#DCE5F0] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#0B1427] transition-colors hover:border-[#1760BD] hover:text-[#1760BD]"
-              >
-                <CalendarPlus className="h-4 w-4 text-[#1760BD]" aria-hidden="true" />
-                <span>Add 23 Jan 2027 to calendar</span>
-              </a>
+            <div>
               <Link
                 href="/programme/"
-                className="inline-flex min-h-[44px] items-center rounded-[8px] bg-[#0B1427] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#182438]"
+                className="inline-flex min-h-[46px] items-center rounded-[8px] border border-[#DCE5F0] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#0B1427] transition-colors hover:border-[#1760BD] hover:text-[#1760BD]"
               >
-                Detailed programme guide →
+                Explore full programme
               </Link>
             </div>
           </div>
 
-          {/* 4 Architectural Format Rows */}
           <div className="mt-10 overflow-hidden rounded-[16px] border border-[#DCE5F0] bg-white">
             <div className="divide-y divide-[#DCE5F0]">
               {PROGRAMME_FORMATS.map((item) => (
@@ -229,12 +192,6 @@ export function AudienceSpeakersProgrammeSection() {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Governance note */}
-          <div className="mt-6 border-l-[3px] border-[#1760BD] pl-4 text-[14px] leading-[1.55] text-[#50627A]">
-            Programme formats are indicative. Detailed session times (Asia/Colombo), confirmed
-            speakers and exhibition arrangements will be announced once finalised.
           </div>
         </div>
       </SectionObserver>

@@ -21,7 +21,7 @@ export function ExhibitionAndPartnersSection() {
 
   return (
     <>
-      {/* 06 / PLANNED EXHIBITION — Clean White Multi-Industry Section */}
+      {/* 06 / EXHIBITION */}
       <SectionObserver
         sectionId="exhibition"
         ariaLabelledBy="exhibition-heading"
@@ -32,33 +32,31 @@ export function ExhibitionAndPartnersSection() {
             <div className="lg:col-span-6">
               <ResponsivePicture
                 slug="expo-concourse"
-                alt="Illustrative scene of Sri Lankan students speaking with engineering and brand exhibitors inside a sunlit modern concourse."
+                alt="University delegates speaking with engineering and corporate exhibitors inside a sunlit glass concourse."
                 widths={[480, 768, 1200, 1600]}
                 sizes="(max-width: 1024px) 100vw, 600px"
                 width={1600}
                 height={893}
                 imgClassName="aspect-[16/10]"
-                caption="Illustrative scene of the planned summit exhibition concourse."
               />
 
-              {/* 3 Experience Modes from Prospectus */}
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <p className="font-display text-[15px] font-bold text-[#0B1427]">Discover</p>
+                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Discover</h3>
                   <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Hands-on product trials and live technical demonstrations.
+                    Hands-on product trials and live demonstrations.
                   </p>
                 </div>
                 <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <p className="font-display text-[15px] font-bold text-[#0B1427]">Engage</p>
+                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Engage</h3>
                   <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Voluntary QR enquiries, career desks and mentoring conversations.
+                    Recruitment desks, QR enquiries and mentoring.
                   </p>
                 </div>
                 <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <p className="font-display text-[15px] font-bold text-[#0B1427]">Experience</p>
+                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Experience</h3>
                   <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Approved sampling, student offers and educational activations.
+                    Brand activations, student offers and sampling.
                   </p>
                 </div>
               </div>
@@ -67,7 +65,7 @@ export function ExhibitionAndPartnersSection() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.06em] text-[#1760BD] uppercase">
                 <span className="slash-mark" aria-hidden="true" />
-                <span>06 / Planned Exhibition</span>
+                <span>06 / Summit Exhibition</span>
               </p>
 
               <h2
@@ -79,12 +77,10 @@ export function ExhibitionAndPartnersSection() {
               </h2>
 
               <p className="mt-4 text-[16px] leading-[1.65] text-[#50627A] sm:text-[17px]">
-                We are planning a multi-industry exhibition where companies can demonstrate
-                products, engage emerging talent and create meaningful experiences beyond the
-                conference stage.
+                A multi-industry exhibition concourse where leading brands demonstrate products,
+                meet emerging talent face to face and create memorable experiences beyond the stage.
               </p>
 
-              {/* 10 Industry Tags */}
               <div className="mt-6 flex flex-wrap gap-2">
                 {EXHIBITION_INDUSTRY_TAGS.map((tag) => (
                   <span
@@ -96,12 +92,7 @@ export function ExhibitionAndPartnersSection() {
                 ))}
               </div>
 
-              <p className="mt-5 text-[13px] text-[#50627A]">
-                Exhibition participation, stall allocations and on-site activations are subject to
-                written venue approval and floor-plan confirmation.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-8">
                 <a
                   href={buildMailto("exhibitor")}
                   onClick={(e) => {
@@ -116,25 +107,14 @@ export function ExhibitionAndPartnersSection() {
                 >
                   Enquire about exhibiting
                 </a>
-                <Link
-                  href="/partners/#exhibition-sectors"
-                  className="text-[14px] font-semibold text-[#182438] underline decoration-[#DCE5F0] underline-offset-4 hover:text-[#1760BD] hover:decoration-[#1760BD]"
-                >
-                  Explore sector activation ideas →
-                </Link>
               </div>
             </div>
           </div>
 
-          {/* Sector Opportunities Overview Grid */}
           <div className="mt-14 border-t border-[#DCE5F0] pt-12">
             <h3 className="font-display text-[22px] font-bold text-[#0B1427] sm:text-[26px]">
-              A platform for brands across industries
+              Built for brands across industries
             </h3>
-            <p className="mt-1.5 text-[15px] text-[#50627A]">
-              Tailor your presence around marketing discovery, graduate talent pipelines or youth
-              education.
-            </p>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {EXHIBITION_SECTORS.map((sector) => (
                 <div
@@ -160,7 +140,7 @@ export function ExhibitionAndPartnersSection() {
         </div>
       </SectionObserver>
 
-      {/* 07 / CORPORATE PARTNERSHIPS — Flagship Dark Ink Band */}
+      {/* 07 / CORPORATE PARTNERSHIPS */}
       <SectionObserver
         sectionId="partners"
         ariaLabelledBy="partners-heading"
@@ -183,26 +163,24 @@ export function ExhibitionAndPartnersSection() {
             </p>
           </div>
 
-          {/* 4-Level Value Pillars */}
           <div className="mt-10 grid gap-5 border-y border-white/12 py-8 sm:grid-cols-2 lg:grid-cols-4">
             {PARTNER_VALUE_PILLARS.map((item) => (
               <div key={item.index}>
                 <span className="font-mono text-[12px] font-semibold text-[#70B8FF]">
-                  {item.index} / OUTCOME
+                  {item.index}
                 </span>
                 <h3 className="mt-1.5 font-display text-[18px] font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.58] text-white/70">
+                <p className="mt-2 text-[13.5px] leading-[1.58] text-white/72">
                   {item.description}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Title Partner Feature + Supporting Tiers Grid */}
           <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-            {/* Exclusive Title Partner Card */}
+            {/* Exclusive Title Partner */}
             <article className="flex flex-col justify-between rounded-[18px] border border-[#70B8FF]/30 bg-[#111E38] p-7 sm:p-9 lg:col-span-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -218,14 +196,13 @@ export function ExhibitionAndPartnersSection() {
                   {titleTier.name}
                 </h3>
 
-                <p className="mt-3 text-[15px] leading-[1.62] text-white/82">
+                <p className="mt-3 text-[15px] leading-[1.62] text-white/84">
                   {titleTier.summary}
                 </p>
 
-                {/* Proposed Co-Branding Lock-up Visual Preview (with clear separation per brand guideline) */}
                 <div className="mt-6 rounded-[12px] border border-white/12 bg-[#0B1427]/80 p-4 sm:p-5">
-                  <p className="text-[11px] font-medium tracking-[0.06em] text-white/55 uppercase">
-                    Illustrative co-branding lock-up (subject to signed agreement)
+                  <p className="text-[11px] font-medium tracking-[0.06em] text-white/60 uppercase">
+                    Co-branding identity
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
                     <img
@@ -233,6 +210,7 @@ export function ExhibitionAndPartnersSection() {
                       alt="ASIA ACC Summit"
                       width={148}
                       height={35}
+                      loading="lazy"
                       className="h-8 w-auto"
                     />
                     <span className="h-8 w-px bg-white/20" aria-hidden="true" />
@@ -247,7 +225,7 @@ export function ExhibitionAndPartnersSection() {
                   </div>
                 </div>
 
-                <ul className="mt-6 space-y-2.5 text-[13.5px] leading-[1.5] text-white/80">
+                <ul className="mt-6 space-y-2.5 text-[13.5px] leading-[1.5] text-white/82">
                   {titleTier.highlights.slice(0, 4).map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="slash-mark mt-1 text-[#70B8FF]" aria-hidden="true" />
@@ -276,7 +254,7 @@ export function ExhibitionAndPartnersSection() {
               </div>
             </article>
 
-            {/* 2x2 White Architectural Tier Cards */}
+            {/* Supporting Tier Cards */}
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
               {supportingTiers.map((tier) => (
                 <article
@@ -316,33 +294,24 @@ export function ExhibitionAndPartnersSection() {
             </div>
           </div>
 
-          {/* Prospectus CTA & Dedicated Partnership Guide Link */}
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-white/12 pt-8 lg:flex-row lg:items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={buildMailto("prospectus")}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    trackSummitEvent("prospectus_request_click", { section: "partners" });
-                    openEnquiry("prospectus", "partners");
-                  }}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/40 bg-white/[0.04] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  Request partnership prospectus
-                </a>
-                <Link
-                  href="/partners/"
-                  className="text-[14px] font-semibold text-[#9CC8FF] underline decoration-[#9CC8FF]/40 underline-offset-4 hover:text-white"
-                >
-                  Compare entitlements &amp; post-event reporting →
-                </Link>
-              </div>
-              <p className="mt-3 text-[13px] text-white/65">
-                Partnership designations and benefits are subject to written agreement. Confirmed
-                partners will be announced after approval.
-              </p>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-white/12 pt-8">
+            <a
+              href={buildMailto("prospectus")}
+              onClick={(e) => {
+                e.preventDefault();
+                trackSummitEvent("prospectus_request_click", { section: "partners" });
+                openEnquiry("prospectus", "partners");
+              }}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/40 bg-white/[0.04] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              Request partnership prospectus
+            </a>
+            <Link
+              href="/partners/"
+              className="text-[14px] font-semibold text-[#9CC8FF] underline decoration-[#9CC8FF]/40 underline-offset-4 hover:text-white"
+            >
+              Compare full partnership entitlements →
+            </Link>
           </div>
         </div>
       </SectionObserver>

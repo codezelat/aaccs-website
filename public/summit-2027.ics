@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Codezela Career Accelerator//ASIA ACC Summit 2027//EN
+PRODID:-//SITC Campus//ASIA ACC Summit 2027//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
@@ -9,7 +9,7 @@ DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:ASIA ACC Summit 2027 — AI, Cloud & Cybersecurity Summit
-DESCRIPTION:ASIA ACC Summit 2027 brings together Artificial Intelligence, Cloud & DevOps, Cybersecurity and Sri Lanka's next generation of technology talent. Organised by Codezela Career Accelerator. Detailed session timings and attendance arrangements will be published at https://accs.asia/
+DESCRIPTION:ASIA ACC Summit 2027 brings together Artificial Intelligence, Cloud & DevOps, Cybersecurity and Sri Lanka's next generation of technology talent. Organised by SITC Campus in partnership with Codezela Career Accelerator. More information at https://accs.asia/
 LOCATION:Main Auditorium, UCFM Tower, Faculty of Medicine, University of Colombo, No. 952 Maradana Road, Colombo 08, Sri Lanka
 URL:https://accs.asia/
 STATUS:CONFIRMED

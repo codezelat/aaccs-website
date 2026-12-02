@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
 import { FAQ_ITEMS, SUMMIT_CONFIG, buildMailto } from "@/data/summit-data";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
@@ -14,7 +13,7 @@ export function VenueFaqContactSection() {
 
   return (
     <>
-      {/* 08 / THE VENUE — Soft Surface Colombo Section */}
+      {/* 08 / THE VENUE */}
       <SectionObserver
         sectionId="venue"
         ariaLabelledBy="venue-heading"
@@ -43,29 +42,24 @@ export function VenueFaqContactSection() {
                 {SUMMIT_CONFIG.event.venueFull}.
               </p>
 
-              <p className="mt-4 text-[15px] leading-[1.65] text-[#50627A]">
-                Located along Maradana Road in Colombo 08, the UCFM Tower Main Auditorium provides
-                a modern institutional setting listed for up to 700 guests, equipped with
-                professional projection, sound reinforcement and conference staging. Arrival
-                details, accessibility guidance and the confirmed schedule will be shared through
-                official summit channels.
+              <p className="mt-4 text-[15.5px] leading-[1.65] text-[#50627A]">
+                Situated along Maradana Road in Colombo 08, the UCFM Tower Main Auditorium offers a
+                700-seat tiered conference hall equipped with high-definition projection, concert-grade
+                acoustics and hybrid conferencing infrastructure in the heart of Colombo.
               </p>
 
-              {/* Venue Quick Specs */}
               <dl className="mt-6 grid grid-cols-2 gap-4 rounded-[12px] border border-[#DCE5F0] bg-white p-5">
                 <div>
                   <dt className="text-[12px] font-medium text-[#50627A]">Main Auditorium</dt>
                   <dd className="mt-0.5 font-display text-[18px] font-bold text-[#0B1427]">
-                    Up to 700 capacity
+                    700-seat capacity
                   </dd>
-                  <dd className="text-[11px] text-[#50627A]">Official venue figure</dd>
                 </div>
                 <div>
-                  <dt className="text-[12px] font-medium text-[#50627A]">District &amp; Timezone</dt>
+                  <dt className="text-[12px] font-medium text-[#50627A]">Location</dt>
                   <dd className="mt-0.5 font-display text-[18px] font-bold text-[#0B1427]">
                     Colombo 08 · +05:30
                   </dd>
-                  <dd className="text-[11px] text-[#50627A]">Maradana Road corridor</dd>
                 </div>
               </dl>
 
@@ -74,9 +68,7 @@ export function VenueFaqContactSection() {
                   href={SUMMIT_CONFIG.event.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackSummitEvent("directions_click", { section: "venue" })
-                  }
+                  onClick={() => trackSummitEvent("directions_click", { section: "venue" })}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#1760BD] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#104A98]"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -90,61 +82,35 @@ export function VenueFaqContactSection() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[8px] border border-[#DCE5F0] bg-white px-5 py-3 text-[15px] font-semibold text-[#0B1427] transition-colors hover:border-[#1760BD] hover:text-[#1760BD]"
                 >
-                  <span>Official venue details</span>
+                  <span>Venue facilities</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-
-                <Link
-                  href="/venue/"
-                  className="px-2 py-2 text-[14px] font-semibold text-[#1760BD] underline decoration-[#1760BD]/40 underline-offset-4 hover:text-[#104A98]"
-                >
-                  Travel &amp; venue guide →
-                </Link>
               </div>
             </div>
 
-            {/* Right Location Card + Colombo Editorial Visual */}
+            {/* Real UCFM Auditorium + Address Card */}
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-[16px] border border-[#DCE5F0] bg-white">
                 <ResponsivePicture
-                  slug="colombo-venue"
-                  alt="Editorial twilight view of Colombo, Sri Lanka looking past tropical urban greenery toward contemporary campus architecture and the Colombo skyline."
-                  widths={[480, 768, 1200, 1600]}
+                  slug="ucfm-auditorium"
+                  alt="Interior view of the Main Auditorium at UCFM Tower, Faculty of Medicine, University of Colombo."
+                  widths={[480, 768, 1024]}
                   sizes="(max-width: 1024px) 100vw, 600px"
-                  width={1600}
-                  height={893}
+                  width={1024}
+                  height={576}
                   className="rounded-none"
                   imgClassName="aspect-[16/10] rounded-none"
-                  caption="Colombo architectural skyline illustration"
-                  captionVariant="overlay"
                 />
                 <div className="p-6 sm:p-8">
                   <p className="text-[12px] font-semibold tracking-[0.06em] text-[#1760BD] uppercase">
-                    Location
+                    Venue Address
                   </p>
                   <h3 className="mt-1.5 font-display text-[24px] font-bold text-[#0B1427]">
                     UCFM Tower
                   </h3>
                   <address className="mt-2 not-italic text-[15px] leading-[1.6] text-[#50627A]">
-                    {SUMMIT_CONFIG.event.addressLine1}
-                    <br />
-                    {SUMMIT_CONFIG.event.addressLine2}
+                    {SUMMIT_CONFIG.event.addressLine1}, {SUMMIT_CONFIG.event.addressLine2}
                   </address>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE5F0] pt-4">
-                    <a
-                      href={SUMMIT_CONFIG.event.officialVenueGalleryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1760BD] underline decoration-[#1760BD]/40 underline-offset-4 hover:text-[#104A98]"
-                    >
-                      <span>View the official venue gallery</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                    <span className="text-[12px] text-[#50627A]">
-                      University of Colombo venue portal
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -152,7 +118,7 @@ export function VenueFaqContactSection() {
         </div>
       </SectionObserver>
 
-      {/* 09 / FAQ — Accessible Native Accordion */}
+      {/* 09 / FAQ */}
       <SectionObserver
         sectionId="faq"
         ariaLabelledBy="faq-heading"
@@ -199,13 +165,12 @@ export function VenueFaqContactSection() {
         </div>
       </SectionObserver>
 
-      {/* 10 / FINAL INVITATION — Deep Navy to Brand Blue Band */}
+      {/* 10 / FINAL INVITATION */}
       <SectionObserver
         sectionId="contact"
         ariaLabelledBy="contact-heading"
         className="dark-surface relative overflow-hidden bg-[#0B1427] py-20 text-white lg:py-24"
       >
-        {/* Restrained secondary blue-wave texture */}
         <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
           <picture>
             <source
@@ -246,11 +211,12 @@ export function VenueFaqContactSection() {
             </h2>
 
             <p className="mt-4 max-w-[54ch] text-[17px] leading-[1.6] text-white/86 sm:text-[19px]">
-              Whether you want to learn, speak, exhibit or partner with us, we would love to hear
-              from you.
+              Whether you want to attend, speak, exhibit or partner with us, reach out to the
+              summit team at{" "}
+              <span className="font-semibold text-white">{SUMMIT_CONFIG.contacts.verifiedEmail}</span>.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a
                 href={buildMailto("general")}
                 onClick={(e) => {
@@ -276,35 +242,6 @@ export function VenueFaqContactSection() {
                 className="inline-flex min-h-[50px] items-center justify-center rounded-[8px] border border-white/50 bg-white/[0.06] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/14"
               >
                 Become a partner
-              </a>
-            </div>
-
-            {/* Direct Email Subject Shortcuts */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/16 pt-6 text-[13px] text-white/75">
-              <span className="font-medium text-white/90">Direct routes:</span>
-              <a
-                href={buildMailto("general")}
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                General Enquiry
-              </a>
-              <a
-                href={buildMailto("speaker")}
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                Speaker Enquiry
-              </a>
-              <a
-                href={buildMailto("partner")}
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                Partnership Enquiry
-              </a>
-              <a
-                href={buildMailto("exhibitor")}
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                Exhibitor Enquiry
               </a>
             </div>
           </div>

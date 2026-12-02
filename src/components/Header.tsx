@@ -35,18 +35,17 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header
       className={`sticky top-0 z-40 w-full border-b bg-white/96 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? "border-[#DCE5F0] shadow-[0_2px_16px_rgba(11,20,39,0.05)]" : "border-[#DCE5F0]/70"
+        scrolled
+          ? "border-[#DCE5F0] shadow-[0_2px_16px_rgba(11,20,39,0.05)]"
+          : "border-[#DCE5F0]/70"
       }`}
     >
-      <div className="summit-container flex h-[68px] items-center justify-between gap-4 lg:h-[82px]">
-        {/* Approved ASIA ACC / Summit 2027 vector identity */}
+      <div className="summit-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
         <Link
           href="/"
           aria-label="ASIA ACC Summit 2027 — Home"
@@ -56,13 +55,13 @@ export function Header() {
           <img
             src="/brand/logo.svg"
             alt="ASIA ACC Summit — AI, Cloud & Cybersecurity Summit 2027"
-            width={220}
+            width={218}
             height={68}
-            className="h-auto w-[166px] sm:w-[192px] lg:w-[218px]"
+            className="h-auto w-[166px] sm:w-[192px] lg:w-[216px]"
           />
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Clean single-row desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:block">
           <ul className="flex items-center gap-1 xl:gap-2">
             {NAVIGATION_ITEMS.map((item) => {
@@ -75,7 +74,7 @@ export function Header() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className={`rounded-[6px] px-3 py-2 text-[14px] font-medium transition-colors duration-150 ${
+                    className={`rounded-[6px] px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
                       isSubpageMatch
                         ? "bg-[#F2F6FC] font-semibold text-[#1760BD]"
                         : "text-[#182438] hover:bg-[#F2F6FC] hover:text-[#1760BD]"
@@ -89,15 +88,8 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Desktop CTA + Mobile Menu trigger */}
+        {/* Single clean primary action */}
         <div className="flex items-center gap-3">
-          <Link
-            href="/partners/"
-            className="hidden rounded-[7px] border border-[#DCE5F0] px-3.5 py-2 text-[13px] font-semibold text-[#0B1427] transition-colors hover:border-[#1760BD] hover:text-[#1760BD] xl:inline-flex"
-          >
-            Partner guide
-          </Link>
-
           <a
             href={buildMailto("general")}
             onClick={(e) => {
@@ -132,60 +124,28 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Navigation Drawer */}
+      {/* Streamlined Mobile Navigation Drawer */}
       {menuOpen && (
         <div
           id="mobile-navigation-drawer"
           className="border-t border-[#DCE5F0] bg-white shadow-xl lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="summit-container py-5">
-            <ul className="grid gap-1">
+          <nav aria-label="Mobile navigation" className="summit-container py-4">
+            <ul className="divide-y divide-[#DCE5F0]/60">
               {NAVIGATION_ITEMS.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="flex min-h-[44px] items-center justify-between rounded-[8px] px-3 py-2.5 text-[16px] font-medium text-[#0B1427] transition-colors hover:bg-[#F2F6FC] hover:text-[#1760BD]"
+                    className="flex min-h-[46px] items-center justify-between px-2 py-2.5 text-[16px] font-medium text-[#0B1427] transition-colors hover:text-[#1760BD]"
                   >
                     <span>{item.label}</span>
-                    <span className="text-[13px] text-[#50627A]" aria-hidden="true">
-                      →
-                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-4 border-t border-[#DCE5F0] pt-4">
-              <p className="px-3 text-[11px] font-semibold tracking-[0.06em] text-[#50627A] uppercase">
-                Dedicated Guides
-              </p>
-              <div className="mt-2 grid grid-cols-3 gap-2 px-1">
-                <Link
-                  href="/programme/"
-                  onClick={closeMenu}
-                  className="rounded-[8px] border border-[#DCE5F0] bg-[#F2F6FC]/60 px-3 py-2.5 text-center text-[13px] font-semibold text-[#0B1427]"
-                >
-                  Programme
-                </Link>
-                <Link
-                  href="/partners/"
-                  onClick={closeMenu}
-                  className="rounded-[8px] border border-[#DCE5F0] bg-[#F2F6FC]/60 px-3 py-2.5 text-center text-[13px] font-semibold text-[#0B1427]"
-                >
-                  Partnerships
-                </Link>
-                <Link
-                  href="/venue/"
-                  onClick={closeMenu}
-                  className="rounded-[8px] border border-[#DCE5F0] bg-[#F2F6FC]/60 px-3 py-2.5 text-center text-[13px] font-semibold text-[#0B1427]"
-                >
-                  Venue Guide
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-2.5 px-1">
+            <div className="mt-4 pt-2">
               <a
                 href={buildMailto("general")}
                 onClick={(e) => {
@@ -193,20 +153,9 @@ export function Header() {
                   closeMenu();
                   openEnquiry("general", "mobile_menu");
                 }}
-                className="flex min-h-[48px] items-center justify-center rounded-[8px] bg-[#1760BD] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#104A98]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-[#1760BD] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#104A98]"
               >
                 Get involved
-              </a>
-              <a
-                href={buildMailto("prospectus")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  closeMenu();
-                  openEnquiry("prospectus", "mobile_menu");
-                }}
-                className="flex min-h-[48px] items-center justify-center rounded-[8px] border border-[#DCE5F0] bg-white px-5 py-3 text-[15px] font-semibold text-[#0B1427] hover:bg-[#F2F6FC]"
-              >
-                Partner with us
               </a>
             </div>
           </nav>
