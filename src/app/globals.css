@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand: #1760BD;
+  --color-brand-hover: #104A98;
+  --color-ink: #0B1427;
+  --color-ink-elevated: #111E38;
+  --color-text: #182438;
+  --color-muted: #50627A;
+  --color-white: #FFFFFF;
+  --color-soft: #F2F6FC;
+  --color-line: #DCE5F0;
+  --color-light-blue: #9CC8FF;
+  --color-focus: #1760BD;
+  --color-success: #13744A;
+  --color-error: #B42318;
+  --content-max: 1280px;
+  --section-space: clamp(3.5rem, 7vw, 7.25rem);
+  --ease-editorial: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #1760BD;
+  --color-brand-hover: #104A98;
+  --color-ink: #0B1427;
+  --color-ink-elevated: #111E38;
+  --color-body: #182438;
+  --color-muted: #50627A;
+  --color-soft: #F2F6FC;
+  --color-line: #DCE5F0;
+  --color-light-blue: #9CC8FF;
+  --color-success: #13744A;
+  --color-error: #B42318;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-inter), Arial, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-brand);
+  color: var(--color-white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 25px rgba(11, 20, 39, 0.25);
+  transition: top 160ms var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: var(--color-light-blue);
+}
+
+/* Container following Swiss 1280px grid with exact spec gutters */
+.summit-container {
+  width: 100%;
+  max-width: calc(1280px + 96px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .summit-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .summit-container {
+    padding-inline: 48px;
+  }
+}
+
+/* Signature ACC diagonal slash motif */
+.slash-mark {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.92em;
+  background-color: currentColor;
+  clip-path: polygon(58% 0%, 100% 0%, 42% 100%, 0% 100%);
+  vertical-align: -0.08em;
+}
+
+/* Clean native details/summary accordion reset */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Subtle architectural grid rule for dark surfaces */
+.architectural-grid-dark {
+  background-image: linear-gradient(to right, rgba(156, 200, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 200, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
