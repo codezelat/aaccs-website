@@ -21,7 +21,7 @@ Organised & Hosted by **[SITC Campus](https://sitc.lk/)** in partnership with **
 
 <p align="center">
   <img src="https://img.shields.io/badge/Vercel-Edge_Cached_SSG-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel Edge Ready" />
-  <img src="https://img.shields.io/badge/First_Load_JS-121_kB-13744A?style=flat-square" alt="First Load JS 121 kB" />
+  <img src="https://img.shields.io/badge/First_Load_JS-119_kB-13744A?style=flat-square" alt="First Load JS 119 kB" />
   <img src="https://img.shields.io/badge/Accessibility-WCAG_2.2_AA-1760BD?style=flat-square" alt="WCAG 2.2 AA" />
   <img src="https://img.shields.io/badge/Student_Admission-Free-13744A?style=flat-square" alt="Free Student Admission" />
   <img src="https://img.shields.io/badge/Contact-info%40sitc.lk-0B1427?style=flat-square" alt="info@sitc.lk" />
@@ -58,9 +58,10 @@ Organised & Hosted by **[SITC Campus](https://sitc.lk/)** in partnership with **
 | **Date & Timezone** | **Saturday, 23 January 2027** · `Asia/Colombo` (`UTC+05:30`) |
 | **Venue** | **Main Auditorium, UCFM Tower**, Faculty of Medicine, University of Colombo |
 | **Address** | No. 952, Maradana Road, Colombo 08, Sri Lanka (`700-seat` tiered conference hall + exhibition concourse) |
-| **Organised & Hosted By** | **[SITC Campus](https://sitc.lk/)** — World Trade Center, Level 26, East Tower, Colombo 01 |
+| **Organised & Hosted By** | **[SITC Campus](https://sitc.lk/)** — World Trade Center, Level 26 East Tower, Colombo 01 · 345/35, R.I.T. Alles Mawatha, Colombo 08 |
 | **Career & Industry Partner** | **[Codezela Career Accelerator](https://cca.it.com/)** — Outcomes-Driven Technology Career Accelerator |
 | **Student Admission** | **Free** · *Tickets releasing soon* |
+| **Summit Hotline** | [`+94 76 8622 302`](tel:+94768622302) |
 | **Official Summit Desk** | [`info@sitc.lk`](mailto:info@sitc.lk) |
 | **Canonical Domain** | [`https://accs.asia/`](https://accs.asia/) |
 
@@ -100,7 +101,14 @@ Every route and viewport has been crafted around a **Swiss-editorial conference 
 
 ![UCFM Tower Venue Section](./docs/screenshots/venue-desktop.png)
 
-### 7. Responsive Mobile Experience (`390×844`)
+### 7. Direct Phone & Email Contact Dialog & Clean Footer
+> Effortless, zero-form contact card displaying the official **SITC Campus** hotline (`+94 76 8622 302`), summit email (`info@sitc.lk`), and Colombo 01 & Colombo 08 campus addresses with one-click copy actions, paired with a clean 3-column architectural footer and icon-only social links.
+
+![Direct Contact Dialog](./docs/screenshots/contact-dialog.png)
+
+![Minimal 3-Column Footer and Social Icons](./docs/screenshots/footer-desktop.png)
+
+### 8. Responsive Mobile Experience (`390×844`)
 > Dedicated mobile art direction places high-contrast copy and touch-friendly `48px+` buttons above an uncropped `16:10` auditorium visual—using a **single DOM `<picture>` element** so browsers never double-download desktop and mobile hero images.
 
 <div align="center">
@@ -163,11 +171,11 @@ All 14 routes prerender as **100% static HTML (`○ Static`)** at build time—r
 
 | Route | Purpose | Page Payload | First Load JS | Rendering Mode |
 | :--- | :--- | :---: | :---: | :--- |
-| `/` | Flagship Summit Landing Page (10 anchored sections) | `6.10 kB` | **`121 kB`** | `○ Static` |
-| `/partners/` | Corporate Partnerships, Entitlement Matrix & Exhibition | `654 B` | `116 kB` | `○ Static` |
-| `/programme/` | Deep-Dive Summit Tracks, Formats & Call for Speakers | `654 B` | `116 kB` | `○ Static` |
-| `/venue/` | UCFM Tower Auditorium Specs, Transit & Access Guide | `654 B` | `116 kB` | `○ Static` |
-| `/accessibility/` | WCAG 2.2 AA Digital & Venue Accessibility Statement | `654 B` | `116 kB` | `○ Static` |
+| `/` | Flagship Summit Landing Page (10 anchored sections) | `5.43 kB` | **`119 kB`** | `○ Static` |
+| `/partners/` | Corporate Partnerships, Entitlement Matrix & Exhibition | `651 B` | `114 kB` | `○ Static` |
+| `/programme/` | Deep-Dive Summit Tracks, Formats & Call for Speakers | `651 B` | `114 kB` | `○ Static` |
+| `/venue/` | UCFM Tower Auditorium Specs, Transit & Access Guide | `651 B` | `114 kB` | `○ Static` |
+| `/accessibility/` | WCAG 2.2 AA Digital & Venue Accessibility Statement | `651 B` | `114 kB` | `○ Static` |
 | `/privacy/` | Sri Lanka PDPA-Aligned Privacy Notice | `170 B` | `106 kB` | `○ Static` |
 | `/terms/` | Event & Website Terms | `170 B` | `106 kB` | `○ Static` |
 | `/code-of-conduct/` | Summit Community & Ethical Security Standards | `170 B` | `106 kB` | `○ Static` |
@@ -220,8 +228,9 @@ All 14 routes prerender as **100% static HTML (`○ Static`)** at build time—r
 ```text
 aaccs-website/
 ├── docs/
-│   └── screenshots/                         # Live desktop, subpage & mobile screenshots for README
+│   └── screenshots/                         # Live desktop, dialog, subpage & mobile screenshots for README
 │       ├── hero-desktop.png
+│       ├── contact-dialog.png
 │       ├── organisers-desktop.png
 │       ├── tracks-desktop.png
 │       ├── partners-desktop.png
@@ -269,10 +278,10 @@ aaccs-website/
 │   │   │   ├── AudienceSpeakersProgrammeSection.tsx
 │   │   │   ├── ExhibitionAndPartnersSection.tsx
 │   │   │   └── VenueFaqContactSection.tsx   # UCFM Tower venue, native FAQ accordion & closing CTA
-│   │   ├── EnquiryDeskProvider.tsx          # Accessible client-side enquiry composer modal (info@sitc.lk)
+│   │   ├── EnquiryDeskProvider.tsx          # Clean direct phone & email contact dialog (+94 76 8622 302 · info@sitc.lk)
 │   │   ├── EnquiryTriggerButton.tsx         # Progressive-enhancement CTA button with mailto fallback
-│   │   ├── Footer.tsx                       # Architectural dark footer + SITC & CCA logos & social icons
-│   │   ├── Header.tsx                       # Sticky navigation bar + keyboard-accessible mobile drawer
+│   │   ├── Footer.tsx                       # Minimal 3-column dark footer + SITC & CCA marks & icon-only socials
+│   │   ├── Header.tsx                       # Spacious 5-link sticky header + mobile navigation drawer
 │   │   ├── ResponsivePicture.tsx            # Zero-CLS multi-width WebP <picture> primitive
 │   │   └── SectionObserver.tsx              # Consent-aware IntersectionObserver section telemetry
 │   ├── data/

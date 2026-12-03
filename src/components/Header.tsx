@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { NAVIGATION_ITEMS, buildMailto } from "@/data/summit-data";
+import { NAVIGATION_ITEMS, SUMMIT_CONFIG } from "@/data/summit-data";
 import { useEnquiryDesk } from "@/components/EnquiryDeskProvider";
 
 export function Header() {
@@ -45,7 +45,7 @@ export function Header() {
           : "border-[#DCE5F0]/70"
       }`}
     >
-      <div className="summit-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
+      <div className="summit-container flex h-[68px] items-center justify-between gap-6 lg:h-[80px]">
         <Link
           href="/"
           aria-label="ASIA ACC Summit 2027 — Home"
@@ -55,15 +55,15 @@ export function Header() {
           <img
             src="/brand/logo.svg"
             alt="ASIA ACC Summit — AI, Cloud & Cybersecurity Summit 2027"
-            width={218}
-            height={68}
-            className="h-auto w-[166px] sm:w-[192px] lg:w-[216px]"
+            width={214}
+            height={66}
+            className="h-auto w-[166px] sm:w-[190px] lg:w-[214px]"
           />
         </Link>
 
-        {/* Clean single-row desktop navigation */}
+        {/* Clean, Breathable 5-Item Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-1 xl:gap-2">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {NAVIGATION_ITEMS.map((item) => {
               const isSubpageMatch =
                 (item.label === "Programme" && pathname?.startsWith("/programme")) ||
@@ -74,10 +74,10 @@ export function Header() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className={`rounded-[6px] px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
+                    className={`py-2 text-[14.5px] font-medium transition-colors duration-150 ${
                       isSubpageMatch
-                        ? "bg-[#F2F6FC] font-semibold text-[#1760BD]"
-                        : "text-[#182438] hover:bg-[#F2F6FC] hover:text-[#1760BD]"
+                        ? "font-semibold text-[#1760BD]"
+                        : "text-[#182438] hover:text-[#1760BD]"
                     }`}
                   >
                     {item.label}
@@ -88,17 +88,17 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Single clean primary action */}
+        {/* Single Clean Contact Action */}
         <div className="flex items-center gap-3">
           <a
-            href={buildMailto("general")}
+            href={`mailto:${SUMMIT_CONFIG.contacts.verifiedEmail}`}
             onClick={(e) => {
               e.preventDefault();
               openEnquiry("general", "header");
             }}
-            className="hidden min-h-[44px] items-center justify-center rounded-[7px] bg-[#1760BD] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors duration-150 hover:bg-[#104A98] lg:inline-flex"
+            className="hidden min-h-[42px] items-center justify-center rounded-[8px] bg-[#1760BD] px-5 py-2 text-[14px] font-semibold text-white transition-colors duration-150 hover:bg-[#104A98] lg:inline-flex"
           >
-            Get involved
+            Contact us
           </a>
 
           <button
@@ -107,7 +107,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[7px] border border-[#DCE5F0] bg-white px-3.5 py-2 text-[14px] font-semibold text-[#0B1427] transition-colors hover:bg-[#F2F6FC] lg:hidden"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-[8px] border border-[#DCE5F0] bg-white px-3.5 py-2 text-[14px] font-semibold text-[#0B1427] transition-colors hover:bg-[#F2F6FC] lg:hidden"
           >
             {menuOpen ? (
               <>
@@ -124,7 +124,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Streamlined Mobile Navigation Drawer */}
+      {/* Minimal Mobile Drawer */}
       {menuOpen && (
         <div
           id="mobile-navigation-drawer"
@@ -137,9 +137,9 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="flex min-h-[46px] items-center justify-between px-2 py-2.5 text-[16px] font-medium text-[#0B1427] transition-colors hover:text-[#1760BD]"
+                    className="flex min-h-[46px] items-center px-1 py-2.5 text-[16px] font-medium text-[#0B1427] transition-colors hover:text-[#1760BD]"
                   >
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -147,7 +147,7 @@ export function Header() {
 
             <div className="mt-4 pt-2">
               <a
-                href={buildMailto("general")}
+                href={`mailto:${SUMMIT_CONFIG.contacts.verifiedEmail}`}
                 onClick={(e) => {
                   e.preventDefault();
                   closeMenu();
@@ -155,7 +155,7 @@ export function Header() {
                 }}
                 className="flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-[#1760BD] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#104A98]"
               >
-                Get involved
+                Contact us
               </a>
             </div>
           </nav>

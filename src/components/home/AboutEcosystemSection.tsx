@@ -34,8 +34,9 @@ export function AboutEcosystemSection() {
             <div className="mt-5 space-y-4 text-[16px] leading-[1.68] text-[#50627A] sm:text-[17px]">
               <p>
                 Access to world-class technology insight should not depend on where you study or
-                what you can afford. ASIA ACC Summit connects emerging talent directly with
-                engineering leaders, modern technology and real career perspectives.
+                what you can afford. As Sri Lanka’s first dedicated AI, Cloud &amp; Cybersecurity
+                Summit, ASIA ACC Summit 2027 connects emerging talent directly with engineering
+                leaders, modern technology and real career perspectives.
               </p>
               <p>
                 Led by{" "}

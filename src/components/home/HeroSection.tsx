@@ -29,9 +29,9 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.6] text-white/88 sm:text-[19px]">
-              Organised by SITC Campus in partnership with Codezela Career Accelerator, ASIA ACC
-              Summit 2027 brings together Artificial Intelligence, Cloud &amp; DevOps,
-              Cybersecurity and Sri Lanka’s next generation of technology talent.
+              Sri Lanka’s first summit uniting Artificial Intelligence, Cloud &amp; DevOps and
+              Cybersecurity on one stage—organised by SITC Campus in partnership with Codezela
+              Career Accelerator.
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">

@@ -211,14 +211,26 @@ export function VenueFaqContactSection() {
             </h2>
 
             <p className="mt-4 max-w-[54ch] text-[17px] leading-[1.6] text-white/86 sm:text-[19px]">
-              Whether you want to attend, speak, exhibit or partner with us, reach out to the
-              summit team at{" "}
-              <span className="font-semibold text-white">{SUMMIT_CONFIG.contacts.verifiedEmail}</span>.
+              Speak directly with our summit team on{" "}
+              <a
+                href={SUMMIT_CONFIG.contacts.phoneHref}
+                className="font-semibold text-white underline decoration-white/35 underline-offset-4 hover:text-[#9CC8FF]"
+              >
+                {SUMMIT_CONFIG.contacts.phoneDisplay}
+              </a>{" "}
+              or write to{" "}
+              <a
+                href={`mailto:${SUMMIT_CONFIG.contacts.verifiedEmail}`}
+                className="font-semibold text-white underline decoration-white/35 underline-offset-4 hover:text-[#9CC8FF]"
+              >
+                {SUMMIT_CONFIG.contacts.verifiedEmail}
+              </a>
+              .
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a
-                href={buildMailto("general")}
+                href={`mailto:${SUMMIT_CONFIG.contacts.verifiedEmail}`}
                 onClick={(e) => {
                   e.preventDefault();
                   trackSummitEvent("general_enquiry_click", { section: "contact" });
@@ -226,7 +238,7 @@ export function VenueFaqContactSection() {
                 }}
                 className="inline-flex min-h-[50px] items-center justify-center rounded-[8px] bg-white px-6 py-3 text-[15px] font-semibold text-[#0B1427] transition-colors hover:bg-[#F2F6FC]"
               >
-                Contact the summit team
+                Contact us
               </a>
 
               <a
@@ -235,13 +247,13 @@ export function VenueFaqContactSection() {
                   e.preventDefault();
                   trackSummitEvent("partner_enquiry_click", {
                     section: "contact",
-                    cta_label: "Become a partner",
+                    cta_label: "Partner with us",
                   });
                   openEnquiry("prospectus", "contact");
                 }}
                 className="inline-flex min-h-[50px] items-center justify-center rounded-[8px] border border-white/50 bg-white/[0.06] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/14"
               >
-                Become a partner
+                Partner with us
               </a>
             </div>
           </div>

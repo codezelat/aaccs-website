@@ -51,14 +51,14 @@ export default function PrivacyPage() {
               </h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[#50627A]">
                 <li>
-                  <strong className="text-[#0B1427]">Email enquiries:</strong> When you contact us
-                  at{" "}
+                  <strong className="text-[#0B1427]">Direct enquiries:</strong> When you contact us
+                  by phone (<span className="font-mono text-[#0B1427]">{SUMMIT_CONFIG.contacts.phoneDisplay}</span>) or email (
                   <span className="font-mono text-[#0B1427]">
                     {SUMMIT_CONFIG.contacts.verifiedEmail}
-                  </span>{" "}
-                  (including via our client-side Enquiry Desk composer, which prepares drafts locally
-                  in your browser without storing personal data on a web database), we process your
-                  contact details and message solely to respond to your enquiry.
+                  </span>
+                  ), we process your contact details and correspondence solely to respond to your
+                  enquiry. This website does not use server-side tracking forms or collect attendee
+                  databases.
                 </li>
                 <li>
                   <strong className="text-[#0B1427]">Security &amp; performance telemetry:</strong>{" "}

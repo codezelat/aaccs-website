@@ -23,7 +23,8 @@ export function ThemesSection() {
             Intelligence. Infrastructure. Trust.
           </h2>
           <p className="mt-4 text-[18px] leading-[1.55] text-[#50627A] sm:text-[20px]">
-            Three defining technology domains shaping global industry—brought together on one stage.
+            For the first time in Sri Lanka, three defining technology domains come together on one
+            summit stage.
           </p>
         </div>
 

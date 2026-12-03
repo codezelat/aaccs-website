@@ -34,8 +34,8 @@ export default function ProgrammePage() {
             </h1>
             <p className="mt-5 max-w-[58ch] text-[18px] leading-[1.6] text-white/84">
               Taking place on {SUMMIT_CONFIG.event.dateDisplay} at the{" "}
-              {SUMMIT_CONFIG.event.venueName}, ASIA ACC Summit 2027 unites industry keynotes,
-              applied engineering sessions and career discovery.
+              {SUMMIT_CONFIG.event.venueName}, Sri Lanka’s first AI, Cloud &amp; Cybersecurity
+              Summit unites industry keynotes, applied engineering sessions and career discovery.
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <EnquiryTriggerButton

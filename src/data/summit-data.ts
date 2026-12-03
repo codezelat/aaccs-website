@@ -94,6 +94,10 @@ export const SUMMIT_CONFIG = {
   },
   contacts: {
     verifiedEmail: "info@sitc.lk",
+    phoneDisplay: "+94 76 8622 302",
+    phoneHref: "tel:+94768622302",
+    officeAddress: "SITC Campus · World Trade Center, Level 26 East Tower, Colombo 01",
+    officeAddressSecondary: "345/35, R.I.T. Alles Mawatha, Colombo 08",
     subjects: {
       general: "ACC Summit 2027 — General Enquiry",
       speaker: "ACC Summit 2027 — Speaker Enquiry",
@@ -125,10 +129,8 @@ export function buildMailto(
 
 export const NAVIGATION_ITEMS = [
   { label: "About", href: "/#about" },
-  { label: "Themes", href: "/#themes" },
-  { label: "Speakers", href: "/#speakers" },
+  { label: "Tracks", href: "/#themes" },
   { label: "Programme", href: "/#programme" },
-  { label: "Exhibition", href: "/#exhibition" },
   { label: "Partners", href: "/#partners" },
   { label: "Venue", href: "/#venue" },
 ] as const;
@@ -507,7 +509,7 @@ export const INSTITUTIONAL_PARTNERS = [
     logoHeight: 64,
     url: "https://sitc.lk/",
     urlLabel: "sitc.lk",
-    location: "World Trade Center, Colombo 01",
+    location: "Colombo 01 & Colombo 08",
     description:
       "Established in 2005, SITC Campus is a leading Sri Lankan higher-education institution dedicated to academic excellence, accessible tertiary qualifications and connecting students across the island with modern global disciplines.",
   },
@@ -584,7 +586,7 @@ export const EVENT_JSON_LD = {
   name: SUMMIT_CONFIG.event.displayName,
   alternateName: SUMMIT_CONFIG.event.fullName,
   description:
-    "AI, Cloud & Cybersecurity Summit in Colombo, Sri Lanka, organised by SITC Campus in partnership with Codezela Career Accelerator.",
+    "Sri Lanka’s first summit uniting Artificial Intelligence, Cloud & DevOps and Cybersecurity in Colombo, organised by SITC Campus in partnership with Codezela Career Accelerator.",
   startDate: SUMMIT_CONFIG.event.dateISO,
   endDate: SUMMIT_CONFIG.event.dateISO,
   eventStatus: "https://schema.org/EventScheduled",

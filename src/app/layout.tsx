@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | ASIA ACC Summit 2027",
   },
   description:
-    "Explore AI, Cloud & DevOps and Cybersecurity at ASIA ACC Summit 2027 in Colombo on Saturday, 23 January 2027. Organised by SITC Campus in partnership with Codezela Career Accelerator.",
+    "Sri Lanka’s first summit uniting Artificial Intelligence, Cloud & DevOps and Cybersecurity in Colombo on Saturday, 23 January 2027. Organised by SITC Campus in partnership with Codezela Career Accelerator.",
   alternates: {
     canonical: "/",
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "ASIA ACC Summit 2027",
     title: "ASIA ACC Summit 2027 | AI, Cloud & Cybersecurity, Colombo",
     description:
-      "Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Organised by SITC Campus in partnership with Codezela Career Accelerator.",
+      "Sri Lanka’s first AI, Cloud & Cybersecurity Summit · Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Organised by SITC Campus.",
     images: [
       {
         url: "/brand/social-og.jpg",

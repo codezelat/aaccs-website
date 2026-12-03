@@ -107,8 +107,9 @@ export default function PartnersPage() {
               Invest in the minds that will build tomorrow.
             </h1>
             <p className="mt-5 max-w-[58ch] text-[18px] leading-[1.6] text-white/84">
-              {SUMMIT_CONFIG.event.dateDisplay} · {SUMMIT_CONFIG.event.venueName}, Colombo. Organised
-              by SITC Campus in partnership with Codezela Career Accelerator.
+              Partner with Sri Lanka’s first summit uniting Artificial Intelligence, Cloud &amp;
+              DevOps and Cybersecurity—taking place on {SUMMIT_CONFIG.event.dateDisplay} at the{" "}
+              {SUMMIT_CONFIG.event.venueName}, Colombo.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3.5">

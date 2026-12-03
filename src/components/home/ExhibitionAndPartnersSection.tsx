@@ -4,9 +4,7 @@ import React from "react";
 import Link from "next/link";
 import {
   EXHIBITION_INDUSTRY_TAGS,
-  EXHIBITION_SECTORS,
   PARTNERSHIP_TIERS,
-  PARTNER_VALUE_PILLARS,
   buildMailto,
 } from "@/data/summit-data";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
@@ -21,14 +19,14 @@ export function ExhibitionAndPartnersSection() {
 
   return (
     <>
-      {/* 06 / EXHIBITION */}
+      {/* 06 / EXHIBITION — Clean, Breathable 2-Column Split */}
       <SectionObserver
         sectionId="exhibition"
         ariaLabelledBy="exhibition-heading"
         className="bg-white py-[var(--section-space)]"
       >
         <div className="summit-container">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <ResponsivePicture
                 slug="expo-concourse"
@@ -39,27 +37,6 @@ export function ExhibitionAndPartnersSection() {
                 height={893}
                 imgClassName="aspect-[16/10]"
               />
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Discover</h3>
-                  <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Hands-on product trials and live demonstrations.
-                  </p>
-                </div>
-                <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Engage</h3>
-                  <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Recruitment desks, QR enquiries and mentoring.
-                  </p>
-                </div>
-                <div className="rounded-[10px] border border-[#DCE5F0] bg-[#F2F6FC]/65 p-4">
-                  <h3 className="font-display text-[15px] font-bold text-[#0B1427]">Experience</h3>
-                  <p className="mt-1 text-[13px] leading-[1.5] text-[#50627A]">
-                    Brand activations, student offers and sampling.
-                  </p>
-                </div>
-              </div>
             </div>
 
             <div className="lg:col-span-6">
@@ -77,15 +54,16 @@ export function ExhibitionAndPartnersSection() {
               </h2>
 
               <p className="mt-4 text-[16px] leading-[1.65] text-[#50627A] sm:text-[17px]">
-                A multi-industry exhibition concourse where leading brands demonstrate products,
-                meet emerging talent face to face and create memorable experiences beyond the stage.
+                Alongside the main auditorium stage, our multi-industry exhibition concourse brings
+                leading companies face to face with emerging talent through live product demos,
+                career desks and interactive brand showcases.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {EXHIBITION_INDUSTRY_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-[7px] border border-[#DCE5F0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#0B1427]"
+                    className="rounded-[7px] border border-[#DCE5F0] bg-[#F2F6FC]/65 px-3.5 py-1.5 text-[13px] font-medium text-[#0B1427]"
                   >
                     {tag}
                   </span>
@@ -110,122 +88,61 @@ export function ExhibitionAndPartnersSection() {
               </div>
             </div>
           </div>
-
-          <div className="mt-14 border-t border-[#DCE5F0] pt-12">
-            <h3 className="font-display text-[22px] font-bold text-[#0B1427] sm:text-[26px]">
-              Built for brands across industries
-            </h3>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {EXHIBITION_SECTORS.map((sector) => (
-                <div
-                  key={sector.title}
-                  className="rounded-[12px] border border-[#DCE5F0] bg-[#F2F6FC]/45 p-5"
-                >
-                  <h4 className="font-display text-[17px] font-bold text-[#0B1427]">
-                    {sector.title}
-                  </h4>
-                  <p className="mt-2 text-[14px] leading-[1.55] text-[#50627A]">{sector.focus}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5 text-[12px] font-medium text-[#1760BD]">
-                    {sector.activations.map((act, idx) => (
-                      <span key={act}>
-                        {idx > 0 ? "· " : ""}
-                        {act}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </SectionObserver>
 
-      {/* 07 / CORPORATE PARTNERSHIPS */}
+      {/* 07 / CORPORATE PARTNERSHIPS — Clean, Focused Dark Ink Band */}
       <SectionObserver
         sectionId="partners"
         ariaLabelledBy="partners-heading"
         className="dark-surface bg-[#0B1427] py-[var(--section-space)] text-white"
       >
         <div className="summit-container">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.06em] text-[#9CC8FF] uppercase">
-              <span className="slash-mark text-[#70B8FF]" aria-hidden="true" />
-              <span>07 / Corporate Partnerships</span>
-            </p>
-            <h2
-              id="partners-heading"
-              className="mt-3 font-display text-[34px] leading-[1.1] font-bold text-white sm:text-[46px] lg:text-[54px]"
-            >
-              Invest in the minds that will build tomorrow.
-            </h2>
-            <p className="mt-4 text-[18px] leading-[1.55] text-white/80 sm:text-[20px]">
-              Connect with emerging talent. Share expertise. Create lasting educational impact.
-            </p>
-          </div>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.06em] text-[#9CC8FF] uppercase">
+                <span className="slash-mark text-[#70B8FF]" aria-hidden="true" />
+                <span>07 / Corporate Partnerships</span>
+              </p>
+              <h2
+                id="partners-heading"
+                className="mt-3 font-display text-[34px] leading-[1.1] font-bold text-white sm:text-[46px] lg:text-[54px]"
+              >
+                Invest in the minds that will build tomorrow.
+              </h2>
+              <p className="mt-4 text-[17px] leading-[1.6] text-white/80 sm:text-[19px]">
+                Connect with 500+ emerging technologists, share engineering expertise and create
+                lasting educational impact.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-5 border-y border-white/12 py-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PARTNER_VALUE_PILLARS.map((item) => (
-              <div key={item.index}>
-                <span className="font-mono text-[12px] font-semibold text-[#70B8FF]">
-                  {item.index}
-                </span>
-                <h3 className="mt-1.5 font-display text-[18px] font-bold text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.58] text-white/72">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            <div>
+              <Link
+                href="/partners/"
+                className="inline-flex min-h-[46px] items-center rounded-[8px] border border-white/30 bg-white/[0.04] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                View partnership packages
+              </Link>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
             {/* Exclusive Title Partner */}
-            <article className="flex flex-col justify-between rounded-[18px] border border-[#70B8FF]/30 bg-[#111E38] p-7 sm:p-9 lg:col-span-6">
+            <article className="flex flex-col justify-between rounded-[18px] border border-[#70B8FF]/30 bg-[#111E38] p-7 sm:p-9 lg:col-span-5">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[12px] font-semibold tracking-[0.08em] text-[#9CC8FF] uppercase">
-                    {titleTier.badge}
-                  </span>
-                  <span className="rounded-full border border-[#70B8FF]/35 bg-[#1760BD]/25 px-3 py-0.5 text-[11px] font-semibold text-[#9CC8FF]">
-                    {titleTier.availability}
-                  </span>
-                </div>
+                <span className="inline-block rounded-full border border-[#70B8FF]/35 bg-[#1760BD]/25 px-3 py-1 text-[11.5px] font-semibold text-[#9CC8FF]">
+                  {titleTier.availability}
+                </span>
 
-                <h3 className="mt-3 font-display text-[30px] leading-[1.15] font-bold text-white sm:text-[36px]">
+                <h3 className="mt-4 font-display text-[30px] leading-[1.15] font-bold text-white sm:text-[34px]">
                   {titleTier.name}
                 </h3>
 
-                <p className="mt-3 text-[15px] leading-[1.62] text-white/84">
+                <p className="mt-3 text-[15px] leading-[1.62] text-white/82">
                   {titleTier.summary}
                 </p>
 
-                <div className="mt-6 rounded-[12px] border border-white/12 bg-[#0B1427]/80 p-4 sm:p-5">
-                  <p className="text-[11px] font-medium tracking-[0.06em] text-white/60 uppercase">
-                    Co-branding identity
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-4">
-                    <img
-                      src="/brand/logo-compact-reversed.svg"
-                      alt="ASIA ACC Summit"
-                      width={148}
-                      height={35}
-                      loading="lazy"
-                      className="h-8 w-auto"
-                    />
-                    <span className="h-8 w-px bg-white/20" aria-hidden="true" />
-                    <div className="leading-tight">
-                      <span className="block text-[10px] font-semibold tracking-[0.1em] text-[#9CC8FF] uppercase">
-                        Presented by
-                      </span>
-                      <span className="mt-0.5 inline-block rounded border border-dashed border-white/30 px-2.5 py-0.5 font-display text-[14px] font-semibold text-white/90">
-                        Your Brand
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <ul className="mt-6 space-y-2.5 text-[13.5px] leading-[1.5] text-white/82">
+                <ul className="mt-6 space-y-2.5 border-t border-white/12 pt-5 text-[13.5px] leading-[1.52] text-white/82">
                   {titleTier.highlights.slice(0, 4).map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="slash-mark mt-1 text-[#70B8FF]" aria-hidden="true" />
@@ -255,7 +172,7 @@ export function ExhibitionAndPartnersSection() {
             </article>
 
             {/* Supporting Tier Cards */}
-            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
               {supportingTiers.map((tier) => (
                 <article
                   key={tier.id}
@@ -283,7 +200,7 @@ export function ExhibitionAndPartnersSection() {
                           "partners_tier_card"
                         );
                       }}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1760BD] hover:text-[#104A98] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1760BD] hover:text-[#104A98] hover:underline"
                     >
                       <span>{tier.ctaLabel}</span>
                       <span aria-hidden="true">→</span>
@@ -292,26 +209,6 @@ export function ExhibitionAndPartnersSection() {
                 </article>
               ))}
             </div>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-white/12 pt-8">
-            <a
-              href={buildMailto("prospectus")}
-              onClick={(e) => {
-                e.preventDefault();
-                trackSummitEvent("prospectus_request_click", { section: "partners" });
-                openEnquiry("prospectus", "partners");
-              }}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/40 bg-white/[0.04] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-            >
-              Request partnership prospectus
-            </a>
-            <Link
-              href="/partners/"
-              className="text-[14px] font-semibold text-[#9CC8FF] underline decoration-[#9CC8FF]/40 underline-offset-4 hover:text-white"
-            >
-              Compare full partnership entitlements →
-            </Link>
           </div>
         </div>
       </SectionObserver>
