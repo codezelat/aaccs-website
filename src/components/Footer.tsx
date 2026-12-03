@@ -2,10 +2,36 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { Globe } from "lucide-react";
 import { SUMMIT_CONFIG, buildMailto } from "@/data/summit-data";
 import { useEnquiryDesk } from "@/components/EnquiryDeskProvider";
 import { trackSummitEvent } from "@/lib/analytics";
+
+function FacebookIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 12.06C22 6.505 17.523 2 12 2S2 6.505 2 12.06c0 5.022 3.657 9.184 8.438 9.94v-7.03h-2.54V12.06h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.887h2.773l-.443 2.91h-2.33V22c4.78-.756 8.437-4.918 8.437-9.94Z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
 
 export function Footer() {
   const { openEnquiry } = useEnquiryDesk();
@@ -14,152 +40,165 @@ export function Footer() {
     <footer className="dark-surface border-t border-white/10 bg-[#0B1427] text-white">
       <div className="summit-container py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand & Institutional Provenance */}
+          {/* Summit Identity, Organiser & Social Channels */}
           <div className="lg:col-span-5">
             <Link href="/" aria-label="ASIA ACC Summit 2027 — Home" className="inline-block">
               <img
                 src="/brand/logo-reversed.svg"
                 alt="ASIA ACC Summit — AI, Cloud & Cybersecurity Summit 2027"
-                width={235}
-                height={73}
-                className="h-auto w-[205px] sm:w-[228px]"
+                width={232}
+                height={72}
+                loading="lazy"
+                className="h-auto w-[202px] sm:w-[224px]"
               />
             </Link>
 
-            <p className="mt-5 max-w-md text-[15px] leading-[1.65] text-white/78">
-              An initiative by{" "}
+            <p className="mt-5 max-w-md text-[15px] leading-[1.65] text-white/80">
+              Organised by{" "}
+              <a
+                href={SUMMIT_CONFIG.socials.sitcWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-[#9CC8FF] hover:decoration-[#9CC8FF]"
+              >
+                SITC Campus
+              </a>{" "}
+              in partnership with{" "}
               <a
                 href="https://cca.it.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-[#9CC8FF] hover:decoration-[#9CC8FF]"
+                className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-[#9CC8FF] hover:decoration-[#9CC8FF]"
               >
                 Codezela Career Accelerator
               </a>
-              , powered by{" "}
-              <a
-                href="https://codezela.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-[#9CC8FF] hover:decoration-[#9CC8FF]"
-              >
-                Codezela Technologies
-              </a>
-              . Connecting Sri Lanka’s emerging talent with Artificial Intelligence, Cloud &amp;
-              DevOps and Cybersecurity.
+              . Uniting Artificial Intelligence, Cloud &amp; DevOps and Cybersecurity in Colombo.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-[#9CC8FF]">
+            {/* Organiser (SITC Campus) + Partner (Career Accelerator) Logos */}
+            <div className="mt-7 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6">
               <a
-                href={SUMMIT_CONFIG.event.domain}
-                className="font-mono font-medium hover:underline"
+                href={SUMMIT_CONFIG.socials.sitcWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SITC Campus official website"
+                className="opacity-90 transition-opacity hover:opacity-100"
               >
-                {SUMMIT_CONFIG.event.domainLabel}
+                <img
+                  src="/brand/sitc-logo-white.webp"
+                  alt="SITC Campus"
+                  width={136}
+                  height={42}
+                  loading="lazy"
+                  className="h-8 w-auto object-contain"
+                />
               </a>
-              <span className="text-white/25" aria-hidden="true">
-                ·
-              </span>
-              <span className="text-white/75">{SUMMIT_CONFIG.event.dateDisplay}</span>
-              <span className="text-white/25" aria-hidden="true">
-                ·
-              </span>
-              <span className="text-white/75">{SUMMIT_CONFIG.event.cityCountry}</span>
+
+              <span className="h-7 w-px bg-white/16" aria-hidden="true" />
+
+              <a
+                href="https://cca.it.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Codezela Career Accelerator official website"
+                className="inline-flex items-center gap-2.5 opacity-90 transition-opacity hover:opacity-100"
+              >
+                <img
+                  src="/brand/cca-logo-white.webp"
+                  alt="Codezela Career Accelerator"
+                  width={30}
+                  height={42}
+                  loading="lazy"
+                  className="h-8 w-auto object-contain"
+                />
+                <span className="text-[12px] leading-tight font-semibold text-white/90">
+                  Codezela
+                  <span className="block font-normal text-white/65">Career Accelerator</span>
+                </span>
+              </a>
             </div>
 
-            {/* Subtle monochrome institutional marks strip */}
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-white/50 uppercase">
-                Organiser &amp; Ecosystem Network
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-6">
+            {/* Requested Social Icons: SITC Campus (Website + Facebook) & Career Accelerator (Facebook + LinkedIn) */}
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <div className="flex items-center gap-2">
+                <span className="text-[11.5px] font-medium text-white/55">SITC Campus:</span>
                 <a
-                  href="https://cca.it.com/"
+                  href={SUMMIT_CONFIG.socials.sitcWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Codezela Career Accelerator (opens in new tab)"
-                  className="inline-flex items-center gap-2.5 opacity-85 transition-opacity hover:opacity-100"
+                  aria-label="SITC Campus Website"
+                  title="SITC Campus Website"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/14 bg-white/[0.04] text-white/85 transition-colors hover:border-[#9CC8FF] hover:bg-white/10 hover:text-white"
                 >
-                  <img
-                    src="/brand/cca-logo-white.webp"
-                    alt="Codezela Career Accelerator"
-                    width={32}
-                    height={45}
-                    className="h-9 w-auto object-contain"
-                  />
-                  <span className="text-[12px] leading-tight font-semibold text-white/90">
-                    Codezela
-                    <span className="block font-normal text-white/65">Career Accelerator</span>
-                  </span>
+                  <Globe className="h-4 w-4" aria-hidden="true" />
                 </a>
-
-                <span className="h-6 w-px bg-white/15" aria-hidden="true" />
-
                 <a
-                  href="https://codezela.com/"
+                  href={SUMMIT_CONFIG.socials.sitcFacebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Codezela Technologies (opens in new tab)"
-                  className="opacity-80 transition-opacity hover:opacity-100"
+                  aria-label="SITC Campus on Facebook"
+                  title="SITC Campus on Facebook"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/14 bg-white/[0.04] text-white/85 transition-colors hover:border-[#9CC8FF] hover:bg-white/10 hover:text-white"
                 >
-                  <img
-                    src="/brand/codezela-logo-white.webp"
-                    alt="Codezela Technologies"
-                    width={126}
-                    height={29}
-                    className="h-6 w-auto object-contain"
-                  />
+                  <FacebookIcon className="h-4 w-4" />
                 </a>
+              </div>
 
-                <span className="h-6 w-px bg-white/15" aria-hidden="true" />
-
+              <div className="flex items-center gap-2">
+                <span className="text-[11.5px] font-medium text-white/55">Career Accelerator:</span>
                 <a
-                  href="https://sitc.lk/"
+                  href={SUMMIT_CONFIG.socials.ccaFacebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="SITC Campus — Academic Ecosystem Partner (opens in new tab)"
-                  className="opacity-80 transition-opacity hover:opacity-100"
+                  aria-label="Codezela Career Accelerator on Facebook"
+                  title="Codezela Career Accelerator on Facebook"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/14 bg-white/[0.04] text-white/85 transition-colors hover:border-[#9CC8FF] hover:bg-white/10 hover:text-white"
                 >
-                  <img
-                    src="/brand/sitc-logo-white.webp"
-                    alt="SITC Campus"
-                    width={118}
-                    height={36}
-                    className="h-7 w-auto object-contain"
-                  />
+                  <FacebookIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href={SUMMIT_CONFIG.socials.ccaLinkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Codezela Career Accelerator on LinkedIn"
+                  title="Codezela Career Accelerator on LinkedIn"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/14 bg-white/[0.04] text-white/85 transition-colors hover:border-[#9CC8FF] hover:bg-white/10 hover:text-white"
+                >
+                  <LinkedInIcon className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Explore column */}
-          <div className="sm:col-span-6 lg:col-span-2 lg:col-start-7">
+          {/* Explore */}
+          <div className="sm:col-span-4 lg:col-span-2 lg:col-start-6">
             <h2 className="font-display text-[15px] font-semibold tracking-normal text-white">
               Explore
             </h2>
             <ul className="mt-4 space-y-3 text-[14px] text-white/75">
               <li>
                 <Link href="/#themes" className="transition-colors hover:text-[#9CC8FF]">
-                  Conference themes
+                  Summit tracks
                 </Link>
               </li>
               <li>
                 <Link href="/programme/" className="transition-colors hover:text-[#9CC8FF]">
-                  Programme &amp; tracks
+                  Programme
                 </Link>
               </li>
               <li>
                 <Link href="/#exhibition" className="transition-colors hover:text-[#9CC8FF]">
-                  Planned exhibition
+                  Exhibition
                 </Link>
               </li>
               <li>
                 <Link href="/partners/" className="transition-colors hover:text-[#9CC8FF]">
-                  Corporate partnerships
+                  Partnerships
                 </Link>
               </li>
               <li>
                 <Link href="/venue/" className="transition-colors hover:text-[#9CC8FF]">
-                  Venue &amp; Colombo guide
+                  Venue
                 </Link>
               </li>
               <li>
@@ -170,8 +209,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Get Involved column */}
-          <div className="sm:col-span-6 lg:col-span-3">
+          {/* Get Involved */}
+          <div className="sm:col-span-4 lg:col-span-3">
             <h2 className="font-display text-[15px] font-semibold tracking-normal text-white">
               Get involved
             </h2>
@@ -199,7 +238,7 @@ export function Footer() {
                   }}
                   className="transition-colors hover:text-[#9CC8FF]"
                 >
-                  Speaker enquiries
+                  Speaker applications
                 </a>
               </li>
               <li>
@@ -212,7 +251,7 @@ export function Footer() {
                   }}
                   className="transition-colors hover:text-[#9CC8FF]"
                 >
-                  Partnership enquiries
+                  Corporate partnerships
                 </a>
               </li>
               <li>
@@ -225,25 +264,24 @@ export function Footer() {
                   }}
                   className="transition-colors hover:text-[#9CC8FF]"
                 >
-                  Exhibitor enquiries
+                  Exhibition booths
                 </a>
               </li>
               <li className="pt-1">
                 <a
                   href={`mailto:${SUMMIT_CONFIG.contacts.verifiedEmail}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-[13px] text-[#9CC8FF] hover:underline"
+                  className="font-mono text-[13.5px] font-medium text-[#9CC8FF] hover:underline"
                 >
-                  <span>{SUMMIT_CONFIG.contacts.verifiedEmail}</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  {SUMMIT_CONFIG.contacts.verifiedEmail}
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Governance & Official Channels */}
-          <div className="lg:col-span-2">
+          {/* Legal & Policies */}
+          <div className="sm:col-span-4 lg:col-span-2">
             <h2 className="font-display text-[15px] font-semibold tracking-normal text-white">
-              Governance
+              Policies
             </h2>
             <ul className="mt-4 space-y-3 text-[14px] text-white/75">
               <li>
@@ -266,27 +304,18 @@ export function Footer() {
                   Code of conduct
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/codezelaca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[#9CC8FF]"
-                >
-                  <span>CCA LinkedIn</span>
-                  <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom legal bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-8 text-[13px] text-white/60 md:flex-row md:items-center">
-          <p>© 2027 ASIA ACC Summit · Organised by Codezela Career Accelerator. All rights reserved.</p>
-          <p className="max-w-xl text-left md:text-right">
-            Programme details, speaker line-up and exhibition arrangements are subject to final
-            confirmation and written venue approval. No university endorsement is implied.
+        {/* Clean Bottom Copyright Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/12 pt-8 text-[13px] text-white/65 md:flex-row md:items-center">
+          <p>
+            © 2027 ASIA ACC Summit · Organised by SITC Campus in partnership with Codezela Career
+            Accelerator.
+          </p>
+          <p className="font-mono text-white/60">
+            {SUMMIT_CONFIG.event.dateDisplay} · {SUMMIT_CONFIG.event.cityCountry}
           </p>
         </div>
       </div>

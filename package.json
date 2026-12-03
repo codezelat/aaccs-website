@@ -1,11 +1,12 @@
 {
   "name": "asia-acc-summit-2027",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Official website for ASIA ACC Summit 2027 (AI, Cloud & Cybersecurity Summit) — Colombo, Sri Lanka",
+  "description": "Official website for ASIA ACC Summit 2027 (AI, Cloud & Cybersecurity Summit) — Organised by SITC Campus in partnership with Codezela Career Accelerator",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:static": "STATIC_EXPORT=true next build",
     "start": "next start",
     "lint": "eslint"
   },

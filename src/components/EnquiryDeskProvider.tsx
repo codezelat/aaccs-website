@@ -70,7 +70,7 @@ const CATEGORY_META: Record<EnquiryCategory, EnquiryCategoryMeta> = {
     placeholderNotes:
       "Describe the product demo, recruitment desk, device trial or approved sampling activation you would like to showcase.",
     promptHint:
-      "Register interest for Premium or Standard exhibition stalls (final allocations subject to venue floor-plan approval).",
+      "Reserve Premium (3m × 2m) or Standard (2m × 2m) exhibition booth space on the summit concourse.",
   },
   speaker: {
     label: "Speaker / Panellist Proposal",
@@ -93,14 +93,14 @@ const CATEGORY_META: Record<EnquiryCategory, EnquiryCategoryMeta> = {
       "Connect student societies, faculties and educational communities with summit announcements.",
   },
   general: {
-    label: "General / Accessibility Enquiry",
+    label: "General / Student Pass Enquiry",
     badge: "Summit Team",
     subjectKey: "general",
-    placeholderOrg: "School, university or organisation (optional)",
+    placeholderOrg: "University, school or organisation (optional)",
     placeholderNotes:
-      "Ask a question about the summit, media accreditation, or advance venue accessibility arrangements.",
+      "Ask a question about student group attendance, media accreditation or venue accessibility.",
     promptHint:
-      "Reach the Codezela Career Accelerator summit team directly. Note: participant registrations are not processed via this form.",
+      "Connect directly with the SITC Campus summit organising desk at info@sitc.lk.",
   },
 };
 

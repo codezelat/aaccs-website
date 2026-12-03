@@ -40,19 +40,18 @@ export const metadata: Metadata = {
     template: "%s | ASIA ACC Summit 2027",
   },
   description:
-    "Explore AI, cloud and cybersecurity at ASIA ACC Summit 2027 in Colombo on 23 January. Free student admission and corporate partnership opportunities.",
+    "Explore AI, Cloud & DevOps and Cybersecurity at ASIA ACC Summit 2027 in Colombo on Saturday, 23 January 2027. Organised by SITC Campus in partnership with Codezela Career Accelerator.",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "ASIA ACC Summit 2027",
     "AI Cloud Cybersecurity Summit Sri Lanka",
-    "Colombo Technology Conference 2027",
-    "Codezela Career Accelerator",
-    "Codezela Technologies",
     "SITC Campus",
+    "Colombo Technology Summit 2027",
+    "Codezela Career Accelerator",
     "UCFM Tower Colombo",
-    "Sri Lanka Student Tech Summit",
+    "Sri Lanka Tech Conference",
   ],
   openGraph: {
     type: "website",
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "ASIA ACC Summit 2027",
     title: "ASIA ACC Summit 2027 | AI, Cloud & Cybersecurity, Colombo",
     description:
-      "Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Free student admission and corporate partnership opportunities.",
+      "Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Organised by SITC Campus in partnership with Codezela Career Accelerator.",
     images: [
       {
         url: "/brand/social-og.jpg",
@@ -75,13 +74,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ASIA ACC Summit 2027 | AI, Cloud & Cybersecurity, Colombo",
     description:
-      "Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Organised by Codezela Career Accelerator.",
+      "Saturday, 23 January 2027 · Main Auditorium, UCFM Tower, Colombo. Organised by SITC Campus.",
     images: ["/brand/social-og.jpg"],
   },
   icons: {
-    icon: [
-      { url: "/brand/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
