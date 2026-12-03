@@ -48,7 +48,7 @@ Organised & Hosted by **[SITC Campus](https://sitc.lk/)** in partnership with **
 
 ## 📌 Summit Overview
 
-**ASIA ACC Summit 2027** (*AI, Cloud & Cybersecurity Summit 2027*) is a flagship one-day technology conference and multi-industry exhibition in Colombo, Sri Lanka. Organised by **SITC Campus** (*Science and Information Technology City Campus, Est. 2005*) in partnership with **Codezela Career Accelerator**, the summit connects **500+ emerging technologists, university undergraduates, A/L completers, and fresh graduates** with senior engineering practitioners and leading corporate brands—**free of charge for students**.
+**ASIA ACC Summit 2027** (*AI, Cloud & Cybersecurity Summit 2027*) is **Sri Lanka’s first summit uniting Artificial Intelligence, Cloud & DevOps, and Cybersecurity on one stage**—a flagship one-day technology conference and multi-industry exhibition in Colombo. Organised by **SITC Campus** (*Science and Information Technology City Campus, Est. 2005*) in partnership with **Codezela Career Accelerator**, the summit connects **500+ emerging technologists, university undergraduates, A/L completers, and fresh graduates** with senior engineering practitioners and leading corporate brands—**free of charge for students**.
 
 | Attribute | Official Specification |
 | :--- | :--- |
