@@ -103,10 +103,10 @@ export default function VenuePage() {
               <ResponsivePicture
                 slug="ucfm-auditorium"
                 alt="Main Auditorium interior at UCFM Tower, Colombo 08."
-                widths={[480, 768, 1024]}
+                widths={[480, 768, 1280]}
                 sizes="(max-width: 1024px) 100vw, 580px"
-                width={1024}
-                height={576}
+                width={1280}
+                height={852}
                 imgClassName="aspect-[16/10]"
               />
             </div>

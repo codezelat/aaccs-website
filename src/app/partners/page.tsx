@@ -7,7 +7,25 @@ import {
   SUMMIT_CONFIG,
 } from "@/data/summit-data";
 import { EnquiryTriggerButton } from "@/components/EnquiryTriggerButton";
-import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { AutoSlideGallery } from "@/components/AutoSlideGallery";
+
+const PARTNER_PAGE_SLIDES = [
+  {
+    slug: "corporate-partnership",
+    alt: "Executive corporate partnership discussion in Colombo.",
+    widths: [480, 768, 1200, 1600],
+  },
+  {
+    slug: "corporate-roundtable",
+    alt: "Corporate and academic leaders in a roundtable session.",
+    widths: [480, 768, 1200, 1600],
+  },
+  {
+    slug: "corporate-leaders",
+    alt: "Industry leaders collaborating during a corporate briefing.",
+    widths: [480, 768, 1200, 1600],
+  },
+];
 
 export const metadata: Metadata = {
   title: "Corporate Partnerships & Exhibition",
@@ -168,14 +186,13 @@ export default function PartnersPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <ResponsivePicture
-                slug="expo-concourse"
-                alt="University delegates engaging with exhibitors at modern demonstration booths."
-                widths={[480, 768, 1200]}
+              <AutoSlideGallery
+                slides={PARTNER_PAGE_SLIDES}
+                aspectClassName="aspect-[16/10]"
                 sizes="(max-width: 1024px) 100vw, 580px"
-                width={1200}
-                height={670}
-                imgClassName="aspect-[16/10]"
+                width={1600}
+                height={1000}
+                intervalMs={4400}
               />
             </div>
           </div>

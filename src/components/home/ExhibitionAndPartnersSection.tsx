@@ -7,10 +7,28 @@ import {
   PARTNERSHIP_TIERS,
   buildMailto,
 } from "@/data/summit-data";
-import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { AutoSlideGallery } from "@/components/AutoSlideGallery";
 import { SectionObserver } from "@/components/SectionObserver";
 import { useEnquiryDesk } from "@/components/EnquiryDeskProvider";
 import { trackSummitEvent } from "@/lib/analytics";
+
+const CORPORATE_ENGAGEMENT_SLIDES = [
+  {
+    slug: "corporate-roundtable",
+    alt: "Corporate and academic leaders in a roundtable partnership discussion.",
+    widths: [480, 768, 1200, 1600],
+  },
+  {
+    slug: "corporate-partnership",
+    alt: "Executive partnership meeting overlooking Colombo.",
+    widths: [480, 768, 1200, 1600],
+  },
+  {
+    slug: "corporate-leaders",
+    alt: "Industry directors collaborating during an executive session.",
+    widths: [480, 768, 1200, 1600],
+  },
+];
 
 export function ExhibitionAndPartnersSection() {
   const { openEnquiry } = useEnquiryDesk();
@@ -28,14 +46,13 @@ export function ExhibitionAndPartnersSection() {
         <div className="summit-container">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <ResponsivePicture
-                slug="expo-concourse"
-                alt="University delegates speaking with engineering and corporate exhibitors inside a sunlit glass concourse."
-                widths={[480, 768, 1200, 1600]}
+              <AutoSlideGallery
+                slides={CORPORATE_ENGAGEMENT_SLIDES}
+                aspectClassName="aspect-[16/10]"
                 sizes="(max-width: 1024px) 100vw, 600px"
                 width={1600}
-                height={893}
-                imgClassName="aspect-[16/10]"
+                height={1000}
+                intervalMs={4500}
               />
             </div>
 

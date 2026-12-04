@@ -3,10 +3,26 @@
 import React from "react";
 import Link from "next/link";
 import { AUDIENCE_GROUPS, PROGRAMME_FORMATS, buildMailto } from "@/data/summit-data";
+import { AutoSlideGallery } from "@/components/AutoSlideGallery";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { SectionObserver } from "@/components/SectionObserver";
 import { useEnquiryDesk } from "@/components/EnquiryDeskProvider";
 import { trackSummitEvent } from "@/lib/analytics";
+
+const AUDIENCE_GALLERY_SLIDES = [
+  {
+    slug: "cca-convocation-hall",
+    alt: "Packed auditorium audience attending an SITC Campus academic gathering in Colombo.",
+  },
+  {
+    slug: "sitc-students",
+    alt: "Sri Lankan students and emerging professionals seated attentively during an SITC Campus seminar.",
+  },
+  {
+    slug: "sitc-interview",
+    alt: "Student delegate sharing perspectives with a microphone during an academic event.",
+  },
+];
 
 export function AudienceSpeakersProgrammeSection() {
   const { openEnquiry } = useEnquiryDesk();
@@ -21,14 +37,13 @@ export function AudienceSpeakersProgrammeSection() {
         <div className="summit-container">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <ResponsivePicture
-                slug="cca-convocation-hall"
-                alt="Packed auditorium audience attending an SITC Campus academic gathering in Colombo."
-                widths={[480, 768, 1200]}
+              <AutoSlideGallery
+                slides={AUDIENCE_GALLERY_SLIDES}
+                aspectClassName="aspect-[4/3]"
                 sizes="(max-width: 1024px) 100vw, 500px"
                 width={1200}
-                height={600}
-                imgClassName="aspect-[4/3]"
+                height={900}
+                intervalMs={4400}
               />
             </div>
 

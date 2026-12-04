@@ -94,10 +94,10 @@ export function VenueFaqContactSection() {
                 <ResponsivePicture
                   slug="ucfm-auditorium"
                   alt="Interior view of the Main Auditorium at UCFM Tower, Faculty of Medicine, University of Colombo."
-                  widths={[480, 768, 1024]}
+                  widths={[480, 768, 1280]}
                   sizes="(max-width: 1024px) 100vw, 600px"
-                  width={1024}
-                  height={576}
+                  width={1280}
+                  height={852}
                   className="rounded-none"
                   imgClassName="aspect-[16/10] rounded-none"
                 />

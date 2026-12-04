@@ -1,8 +1,53 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { INSTITUTIONAL_PARTNERS } from "@/data/summit-data";
-import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { AutoSlideGallery } from "@/components/AutoSlideGallery";
 import { SectionObserver } from "@/components/SectionObserver";
+
+const PURPOSE_LEARNING_SLIDES = [
+  {
+    slug: "sitc-lecture",
+    alt: "Academic speaker presenting beside an interactive display to students at SITC Campus.",
+  },
+  {
+    slug: "sitc-students",
+    alt: "Sri Lankan students and emerging professionals seated attentively during an SITC Campus seminar.",
+  },
+  {
+    slug: "sitc-interview",
+    alt: "Student delegate sharing perspectives during a live Q&A conversation.",
+  },
+];
+
+const CAMPUS_HERITAGE_LEFT_SLIDES = [
+  {
+    slug: "sitc-stage",
+    alt: "SITC Campus main auditorium ceremony stage in Colombo.",
+  },
+  {
+    slug: "sitc-flags",
+    alt: "SITC Campus flags lining the conference venue boulevard in Colombo.",
+  },
+  {
+    slug: "sitc-dignitaries",
+    alt: "Academic faculty and dignitaries arriving in formal ceremonial procession.",
+  },
+];
+
+const CAMPUS_HERITAGE_RIGHT_SLIDES = [
+  {
+    slug: "cca-convocation-graduates",
+    alt: "Graduating students from SITC Campus and Codezela Career Accelerator celebrating together in Colombo.",
+  },
+  {
+    slug: "sitc-procession",
+    alt: "Grand outdoor academic procession arriving at the Colombo conference grounds.",
+  },
+  {
+    slug: "sitc-ceremony",
+    alt: "Academic faculty in ceremonial regalia on stage.",
+  },
+];
 
 export function AboutEcosystemSection() {
   return (
@@ -12,7 +57,7 @@ export function AboutEcosystemSection() {
       className="bg-white py-[var(--section-space)]"
     >
       <div className="summit-container">
-        {/* Purpose Split */}
+        {/* Purpose Split with Real Auto-Sliding SITC Learning Gallery */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.06em] text-[#1760BD] uppercase">
@@ -52,14 +97,13 @@ export function AboutEcosystemSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <ResponsivePicture
-              slug="workshop-mentoring"
-              alt="Engineering mentor discussing system architecture and software code with university students."
-              widths={[480, 768, 1200]}
+            <AutoSlideGallery
+              slides={PURPOSE_LEARNING_SLIDES}
+              aspectClassName="aspect-[4/3]"
               sizes="(max-width: 1024px) 100vw, 580px"
               width={1200}
-              height={896}
-              imgClassName="aspect-[4/3]"
+              height={900}
+              intervalMs={4200}
             />
           </div>
         </div>
@@ -151,25 +195,23 @@ export function AboutEcosystemSection() {
             ))}
           </div>
 
-          {/* Authentic SITC Campus & Student Community Photography Strip */}
+          {/* Dual Synchronized Auto-Sliding SITC Campus & Convocation Galleries */}
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <ResponsivePicture
-              slug="sitc-stage"
-              alt="SITC Campus main auditorium ceremony stage in Colombo."
-              widths={[480, 768, 1200]}
+            <AutoSlideGallery
+              slides={CAMPUS_HERITAGE_LEFT_SLIDES}
+              aspectClassName="aspect-[16/10]"
               sizes="(max-width: 768px) 100vw, 580px"
               width={1200}
-              height={800}
-              imgClassName="aspect-[16/10]"
+              height={750}
+              intervalMs={4600}
             />
-            <ResponsivePicture
-              slug="cca-convocation-graduates"
-              alt="Graduating students from SITC Campus and Codezela Career Accelerator celebrating together in Colombo."
-              widths={[480, 768, 1200]}
+            <AutoSlideGallery
+              slides={CAMPUS_HERITAGE_RIGHT_SLIDES}
+              aspectClassName="aspect-[16/10]"
               sizes="(max-width: 768px) 100vw, 580px"
               width={1200}
-              height={690}
-              imgClassName="aspect-[16/10]"
+              height={750}
+              intervalMs={5200}
             />
           </div>
         </div>

@@ -11,8 +11,8 @@ export function HeroSection() {
         className="dark-surface relative flex flex-col overflow-hidden bg-[#0B1427] text-white lg:block"
       >
         {/* Copy Column (first on mobile, right-aligned 50% on desktop) */}
-        <div className="summit-container relative z-10 order-1 py-12 sm:py-16 lg:flex lg:min-h-[670px] lg:items-center lg:py-24">
-          <div className="w-full lg:ml-auto lg:w-[50%] lg:pl-6">
+        <div className="summit-container relative z-10 order-1 py-12 sm:py-16 lg:flex lg:min-h-[660px] lg:items-center lg:py-24">
+          <div className="w-full lg:ml-auto lg:w-[50%] lg:pl-8">
             <p className="inline-flex flex-wrap items-center gap-2 text-[13px] font-semibold tracking-[0.02em] text-[#9CC8FF] sm:text-[14px]">
               <span className="slash-mark text-[#70B8FF]" aria-hidden="true" />
               <span>
@@ -55,23 +55,23 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Single LCP Hero Image — stacked uncropped on mobile, full-bleed stage backdrop on desktop */}
-        <div className="relative order-2 border-t border-white/10 lg:pointer-events-none lg:absolute lg:inset-0 lg:border-t-0">
+        {/* Single Real Speaker Hero Photograph — stacked uncropped on mobile, framed left stage on desktop */}
+        <div className="relative order-2 border-t border-white/10 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-0 lg:w-[62%] lg:border-t-0">
           <picture>
             <source
               type="image/webp"
-              srcSet="/media/hero-auditorium-480.webp 480w, /media/hero-auditorium-768.webp 768w, /media/hero-auditorium-1200.webp 1200w, /media/hero-auditorium-1600.webp 1600w"
-              sizes="100vw"
+              srcSet="/media/real-hero-speaker-480.webp 480w, /media/real-hero-speaker-768.webp 768w, /media/real-hero-speaker-1200.webp 1200w, /media/real-hero-speaker-1600.webp 1600w"
+              sizes="(max-width: 1024px) 100vw, 62vw"
             />
             <img
-              src="/media/hero-auditorium-1600.webp"
-              alt="Keynote speaker addressing university students and technology delegates in a modern auditorium."
+              src="/media/real-hero-speaker-1600.webp"
+              alt="Speaker addressing delegates at an SITC Campus conference podium in Colombo."
               width={1600}
-              height={893}
+              height={1000}
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              className="block aspect-[16/10] w-full object-cover object-[24%_center] lg:h-full lg:aspect-auto"
+              className="block aspect-[16/10] w-full object-cover object-[42%_38%] lg:h-full lg:aspect-auto"
             />
           </picture>
           <div
@@ -79,7 +79,7 @@ export function HeroSection() {
             className="hidden lg:absolute lg:inset-0 lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(11,20,39,0.16) 0%, rgba(11,20,39,0.34) 34%, rgba(11,20,39,0.88) 54%, rgba(11,20,39,0.97) 74%, rgba(11,20,39,0.99) 100%)",
+                "linear-gradient(90deg, rgba(11,20,39,0.12) 0%, rgba(11,20,39,0.22) 52%, rgba(11,20,39,0.82) 80%, rgba(11,20,39,1) 100%)",
             }}
           />
           <div
