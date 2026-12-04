@@ -81,7 +81,7 @@ export function AutoSlideGallery({
 
       {slides.length > 1 && (
         <div
-          className="absolute right-3.5 bottom-3.5 z-20 flex items-center gap-1.5 rounded-full bg-[#0B1427]/55 px-2.5 py-1.5 backdrop-blur-xs"
+          className="absolute right-3.5 bottom-3.5 z-20 flex items-center rounded-full bg-[#0B1427]/55 px-1 py-0.5 backdrop-blur-xs"
           aria-label="Gallery slide indicators"
         >
           {slides.map((slide, idx) => {
@@ -93,10 +93,15 @@ export function AutoSlideGallery({
                 aria-label={`Show photo ${idx + 1} of ${slides.length}`}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  isActive ? "w-5 bg-white" : "w-1.5 bg-white/45 hover:bg-white/75"
-                }`}
-              />
+                className="group flex h-11 w-11 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                    isActive ? "w-5 bg-white" : "w-1.5 bg-white/45 group-hover:bg-white/75"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

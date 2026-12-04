@@ -72,7 +72,7 @@ Organised & Hosted by **[SITC Campus](https://sitc.lk/)** in partnership with **
 Every route and viewport has been crafted around a **Swiss-editorial conference grid**—pairing high-contrast `#0B1427` deep ink bands, clean `#FFFFFF` / `#F2F6FC` editorial surfaces, mathematical SVG vector identity marks, authentic SITC Campus & Colombo auditorium photography, and natural documentary engineering visuals.
 
 ### 1. Flagship Desktop Hero & Inline Event Facts (`1440×900`)
-> Progressive navy stage blending preserves natural auditorium photography on the left while delivering razor-sharp contrast for the headline, dual CTAs, and 4-column inline facts bar.
+> Progressive navy stage blending preserves natural summit photography on the left—now an auto-sliding carousel (corporate partnership briefing → keynote speaker → main-stage panel)—while delivering razor-sharp contrast for the headline, dual CTAs, and 4-column inline facts bar.
 
 ![Desktop Hero and Event Facts](./docs/screenshots/hero-desktop.png)
 
@@ -109,7 +109,7 @@ Every route and viewport has been crafted around a **Swiss-editorial conference 
 ![Minimal 3-Column Footer and Social Icons](./docs/screenshots/footer-desktop.png)
 
 ### 8. Responsive Mobile Experience (`390×844`)
-> Dedicated mobile art direction places high-contrast copy and touch-friendly `48px+` buttons above an uncropped `16:10` auditorium visual—using a **single DOM `<picture>` element** so browsers never double-download desktop and mobile hero images.
+> Dedicated mobile art direction places high-contrast copy and touch-friendly `48px+` buttons above an uncropped `16:10` auto-sliding hero carousel—each slide keeps **one responsive `srcset`** (`480w/768w/1200w/1600w` WebP) so browsers never double-download desktop and mobile hero images.
 
 <div align="center">
   <img src="./docs/screenshots/mobile-hero.png" alt="Mobile Hero Viewport (390x844)" width="360" />
@@ -219,7 +219,7 @@ All 14 routes prerender as **100% static HTML (`○ Static`)** at build time—r
   - `cca-logo.webp` & `cca-logo-white.webp` — Verified **Codezela Career Accelerator** mark
   - `social-og.jpg` (`1200×630`) — Documentary auditorium OpenGraph & Twitter/X share card
 - **Responsive Multi-Resolution WebP Media (`public/media/`)**:
-  - Every photograph is pre-encoded at **`480w`, `768w`, `1200w`, and `1600w`** WebP breakpoints (`quality=82, method=6`) and served through `<picture><source type="image/webp" srcSet="..." sizes="..." /></picture>` in `src/components/ResponsivePicture.tsx`.
+  - Every photograph is pre-encoded at **`480w`, `768w`, `1200w`, and `1600w`** WebP breakpoints (`quality=82, method=6`) and served through `<picture><source type="image/webp" srcSet="..." sizes="..." /></picture>` in `src/components/ResponsivePicture.tsx`, `src/components/AutoSlideGallery.tsx`, and `src/components/HeroCarousel.tsx`.
 
 ---
 
@@ -272,7 +272,7 @@ aaccs-website/
 │   │   └── sitemap.ts                       # Static sitemap.xml generator
 │   ├── components/
 │   │   ├── home/
-│   │   │   ├── HeroSection.tsx              # Single-image LCP hero + 4-column inline event facts
+│   │   │   ├── HeroSection.tsx              # Auto-sliding LCP hero carousel (corporate · keynote · panel) + 4-column inline event facts
 │   │   │   ├── AboutEcosystemSection.tsx    # Summit purpose + SITC Campus & CCA showcase
 │   │   │   ├── ThemesSection.tsx            # 3 flagship summit tracks + cross-track strip
 │   │   │   ├── AudienceSpeakersProgrammeSection.tsx
@@ -282,6 +282,8 @@ aaccs-website/
 │   │   ├── EnquiryTriggerButton.tsx         # Progressive-enhancement CTA button with mailto fallback
 │   │   ├── Footer.tsx                       # Minimal 3-column dark footer + SITC & CCA marks & icon-only socials
 │   │   ├── Header.tsx                       # Spacious 5-link sticky header + mobile navigation drawer
+│   │   ├── AutoSlideGallery.tsx             # Crossfade auto-slide gallery with 44px dot indicators
+│   │   ├── HeroCarousel.tsx                 # Sliding hero carousel: LCP-priority first slide, low-priority warm slides, 44px dots
 │   │   ├── ResponsivePicture.tsx            # Zero-CLS multi-width WebP <picture> primitive
 │   │   └── SectionObserver.tsx              # Consent-aware IntersectionObserver section telemetry
 │   ├── data/
@@ -301,7 +303,7 @@ aaccs-website/
 
 Engineered from the ground up to meet **Google Core Web Vitals** (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`) and **Lighthouse 100-grade Best Practices**:
 
-1. **Single-Download LCP Hero Optimization**: `HeroSection.tsx` uses CSS flex/absolute orchestration around **one** `<picture>` element (`loading="eager"`, `fetchPriority="high"`, `decoding="sync"`), preventing hidden desktop/mobile duplicate eager downloads while delivering distinct art direction on desktop vs. mobile.
+1. **LCP-First Hero Carousel**: `HeroSection.tsx` + `HeroCarousel.tsx` use CSS flex/absolute orchestration around an auto-sliding carousel in which **only the first slide** carries `loading="eager"` + `fetchPriority="high"` + `decoding="sync"` (so the hero stays the LCP element), while warm-up slides load eagerly at `fetchPriority="low"` so the first auto-advance never reveals an unloaded frame. Each slide keeps one responsive `srcset`, preventing hidden desktop/mobile duplicate downloads while delivering distinct art direction on desktop vs. mobile. Auto-advance pauses on hover/focus and is disabled entirely under `prefers-reduced-motion`.
 2. **Zero Layout Shift (`CLS = 0`)**: Every `<picture>` and brand SVG declares explicit `width`, `height`, and intrinsic `aspect-ratio` boxes; Google Fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`) are self-hosted at build time via `next/font/google` with `display: "swap"` and zero external `fonts.googleapis.com` round-trips.
 3. **Immutable 1-Year Edge Caching**: Both `next.config.ts` and `vercel.json` attach `Cache-Control: public, max-age=31536000, immutable` to `/brand/*`, `/media/*`, and `/apple-touch-icon.png`, ensuring repeat visits and subpage navigations resolve instantaneously from Vercel’s Global Edge Network.
 4. **WCAG 2.2 AA Accessibility**:

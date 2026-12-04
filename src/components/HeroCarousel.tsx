@@ -59,7 +59,7 @@ export function HeroCarousel({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Auto-advance. Depending on `active` resets the dwell timer after every
+  // Auto-advance; depending on `active` resets the dwell timer after every
   // change, including manual dot jumps.
   useEffect(() => {
     if (paused || autoplayOff || slides.length <= 1) return;
@@ -148,7 +148,7 @@ export function HeroCarousel({
 
       {total > 1 && (
         <div
-          className="absolute bottom-3.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#0B1427]/55 px-2.5 py-1.5 backdrop-blur-xs"
+          className="absolute bottom-3.5 left-1/2 z-30 flex -translate-x-1/2 items-center rounded-full bg-[#0B1427]/55 px-1 py-0.5 backdrop-blur-xs"
           aria-label="Slide indicators"
         >
           {slides.map((slide, idx) => {
@@ -160,10 +160,15 @@ export function HeroCarousel({
                 aria-label={`Show photo ${idx + 1} of ${total}`}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => goTo(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                  isActive ? "w-5 bg-white" : "w-1.5 bg-white/45 hover:bg-white/75"
-                }`}
-              />
+                className="group flex h-11 w-11 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                    isActive ? "w-5 bg-white" : "w-1.5 bg-white/45 group-hover:bg-white/75"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

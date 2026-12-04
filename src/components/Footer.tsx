@@ -85,12 +85,11 @@ export function Footer() {
                 href="https://cca.it.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Codezela Career Accelerator"
                 className="inline-flex items-center gap-2.5 opacity-90 transition-opacity hover:opacity-100"
               >
                 <img
                   src="/brand/cca-logo-white.webp"
-                  alt="Codezela Career Accelerator"
+                  alt=""
                   width={28}
                   height={40}
                   loading="lazy"
