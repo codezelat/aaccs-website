@@ -1,6 +1,34 @@
 import React from "react";
 import Link from "next/link";
+import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { EVENT_FACTS, SUMMIT_CONFIG } from "@/data/summit-data";
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    slug: "corporate-hero",
+    alt: "Corporate delegates in discussion around a boardroom table during a summit partnership briefing.",
+    widths: [480, 768, 1200, 1600],
+    width: 1600,
+    height: 1068,
+    objectPosition: "50% 42%",
+  },
+  {
+    slug: "real-hero-speaker",
+    alt: "Speaker addressing delegates at an SITC Campus conference in Colombo.",
+    widths: [480, 768, 1200, 1600],
+    width: 1600,
+    height: 1000,
+    objectPosition: "42% 38%",
+  },
+  {
+    slug: "summit-panel",
+    alt: "Panel of experts in conversation on the summit main stage.",
+    widths: [480, 768, 1200, 1600],
+    width: 1376,
+    height: 768,
+    objectPosition: "50% 45%",
+  },
+];
 
 export function HeroSection() {
   return (
@@ -10,9 +38,12 @@ export function HeroSection() {
         aria-labelledby="hero-heading"
         className="dark-surface relative flex flex-col overflow-hidden bg-[#0B1427] text-white lg:block"
       >
-        {/* Copy Column (first on mobile, right-aligned 50% on desktop) */}
-        <div className="summit-container relative z-10 order-1 py-12 sm:py-16 lg:flex lg:min-h-[660px] lg:items-center lg:py-24">
-          <div className="w-full lg:ml-auto lg:w-[50%] lg:pl-8">
+        {/* Copy Column (first on mobile, right-aligned 50% on desktop).
+            The container is pointer-inert on desktop so the left image column
+            (carousel hover-pause + slide indicators) stays interactive; the
+            copy column itself re-enables pointer events. */}
+        <div className="summit-container relative z-10 order-1 py-12 sm:py-16 lg:pointer-events-none lg:flex lg:min-h-[660px] lg:items-center lg:py-24">
+          <div className="w-full lg:pointer-events-auto lg:ml-auto lg:w-[50%] lg:pl-8">
             <p className="inline-flex flex-wrap items-center gap-2 text-[13px] font-semibold tracking-[0.02em] text-[#9CC8FF] sm:text-[14px]">
               <span className="slash-mark text-[#70B8FF]" aria-hidden="true" />
               <span>
@@ -55,28 +86,17 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Single Real Speaker Hero Photograph — stacked uncropped on mobile, framed left stage on desktop */}
-        <div className="relative order-2 border-t border-white/10 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-0 lg:w-[62%] lg:border-t-0">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet="/media/real-hero-speaker-480.webp 480w, /media/real-hero-speaker-768.webp 768w, /media/real-hero-speaker-1200.webp 1200w, /media/real-hero-speaker-1600.webp 1600w"
-              sizes="(max-width: 1024px) 100vw, 62vw"
-            />
-            <img
-              src="/media/real-hero-speaker-1600.webp"
-              alt="Speaker addressing delegates at an SITC Campus conference podium in Colombo."
-              width={1600}
-              height={1000}
-              loading="eager"
-              fetchPriority="high"
-              decoding="sync"
-              className="block aspect-[16/10] w-full object-cover object-[42%_38%] lg:h-full lg:aspect-auto"
-            />
-          </picture>
+        {/* Auto-sliding hero photography — corporate briefing first, then the
+            keynote speaker and main-stage panel behind it. Slides are stacked
+            uncropped 16:10 on mobile and fill the framed left stage on desktop. */}
+        <div className="relative order-2 border-t border-white/10 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[62%] lg:border-t-0">
+          <HeroCarousel
+            slides={HERO_SLIDES}
+            className="aspect-[16/10] w-full lg:h-full lg:aspect-auto"
+          />
           <div
             aria-hidden="true"
-            className="hidden lg:absolute lg:inset-0 lg:block"
+            className="pointer-events-none hidden lg:absolute lg:inset-0 lg:block"
             style={{
               background:
                 "linear-gradient(90deg, rgba(11,20,39,0.12) 0%, rgba(11,20,39,0.22) 52%, rgba(11,20,39,0.82) 80%, rgba(11,20,39,1) 100%)",
@@ -84,7 +104,7 @@ export function HeroSection() {
           />
           <div
             aria-hidden="true"
-            className="hidden lg:absolute lg:inset-x-0 lg:bottom-0 lg:block lg:h-20 lg:bg-gradient-to-t lg:from-[#0B1427]/75 lg:to-transparent"
+            className="pointer-events-none hidden lg:absolute lg:inset-x-0 lg:bottom-0 lg:block lg:h-20 lg:bg-gradient-to-t lg:from-[#0B1427]/75 lg:to-transparent"
           />
         </div>
       </section>
