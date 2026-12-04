@@ -203,7 +203,7 @@ export default function PartnersPage() {
               Audience Reach
             </p>
             <h2 className="mt-2 font-display text-[26px] font-bold text-[#0B1427]">
-              Connecting your brand with 500+ emerging technologists
+              Connecting your brand with 1500+ emerging technologists
             </h2>
             <div className="mt-7 grid gap-6 md:grid-cols-3">
               <div className="rounded-[12px] border border-[#DCE5F0] bg-white p-6">

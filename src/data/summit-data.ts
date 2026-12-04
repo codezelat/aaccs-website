@@ -147,7 +147,7 @@ export const EVENT_FACTS = [
     detail: "Main Auditorium · 700-seat hall",
   },
   {
-    value: "500+",
+    value: "1500+",
     label: "Student delegates",
     detail: "Across Sri Lankan campuses",
   },
@@ -482,7 +482,7 @@ export const PARTNER_VALUE_PILLARS = [
     index: "02",
     title: "Talent & employer brand",
     description:
-      "Connect early with 500+ emerging engineers, undergraduates and A/L completers actively shaping their technology careers.",
+      "Connect early with 1500+ emerging engineers, undergraduates and A/L completers actively shaping their technology careers.",
   },
   {
     index: "03",

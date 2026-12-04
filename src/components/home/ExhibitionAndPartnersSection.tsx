@@ -128,7 +128,7 @@ export function ExhibitionAndPartnersSection() {
                 Invest in the minds that will build tomorrow.
               </h2>
               <p className="mt-4 text-[17px] leading-[1.6] text-white/80 sm:text-[19px]">
-                Connect with 500+ emerging technologists, share engineering expertise and create
+                Connect with 1500+ emerging technologists, share engineering expertise and create
                 lasting educational impact.
               </p>
             </div>
